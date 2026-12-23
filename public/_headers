@@ -1,6 +1,5 @@
-/_astro/*
-  Cache-Control: public, max-age=31536000, immutable
-
+# Sin caché larga a propósito: la regla también alcanzaría a los 404 que aparecen
+# mientras se propaga una publicación. Por defecto se revalida con ETag.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
