@@ -43,6 +43,11 @@ const adorno = (f: () => THREE.BufferGeometry[]) => (detalle === 'alto' ? f() : 
 const cil = (r1: number, r2: number, h: number, l = 10) => new THREE.CylinderGeometry(r1, r2, h, lados(l));
 const esf = (r: number, d = 10) => new THREE.SphereGeometry(r, lados(d), detalle === 'bajo' ? 4 : detalle === 'medio' ? 5 : Math.max(5, d - 3));
 const lat = (p: number[][], n: number) => new THREE.LatheGeometry(p.map(([x, y]) => new THREE.Vector2(x, y)), detalle === 'alto' ? n : lados(n) + 2);
+/**
+ * Cinta ceñida a una pieza hecha con `lat`: con los mismos lados `n` que ella, sigue sus
+ * caras y no la atraviesa cuando el detalle es bajo.
+ */
+const cinta = (r0: number, y0: number, r1: number, y1: number, n: number) => lat([[r0 - 0.02, y0], [r0, y0], [r1, y1], [r1 - 0.02, y1]], n);
 const toro = (r: number, g: number, a: number, b: number) => new THREE.TorusGeometry(r, g, detalle === 'alto' ? a : 3, detalle === 'alto' ? b : lados(b) + 2);
 const tubo = (p: P3[], r: number[], pasos = 24, l = 8) =>
   tuboFino(p, r, detalle === 'alto' ? pasos : Math.max(p.length - 1, Math.round(pasos * (detalle === 'medio' ? 0.4 : 0.25))), detalle === 'alto' ? l : detalle === 'medio' ? 5 : 4);
@@ -143,7 +148,7 @@ function cabeza({ sombrero = 'nada', pelo = 'corto', sopla = false, bigote = fal
     p.push(
       pieza(lat(ala, fino ? 40 : 20), '#fbf3da', [0, 1.722, -0.012], [-0.05, 0, 0], { doble: true }),
       pieza(lat(copa, fino ? 32 : 16), '#fbf3da', [0, 1.726, -0.012], [-0.05, 0, 0], { doble: true }),
-      pieza(cil(0.171, 0.175, 0.034, 16), '#1a1a22', [0, 1.752, -0.013], [-0.05, 0, 0]),
+      pieza(cinta(0.178, 0.009, 0.175, 0.043, fino ? 32 : 16), '#1a1a22', [0, 1.726, -0.012], [-0.05, 0, 0]),
     );
   } else if (sombrero === 'kepis') {
     p.push(
@@ -200,7 +205,7 @@ function cuerpo({ falda, pantalon = '#23222b', gala = false, blusa = false, ...c
     p.push(
       pieza(cil(0.079, 0.088, 0.06, 12), '#ffffff', [0, 1.42, 0.004], [0, 0, 0], TELA),
       pieza(toro(0.081, 0.008, 5, 14), ORO, [0, 1.448, 0.004], [Math.PI / 2, 0, 0], { brillo: 0.8 }),
-      pieza(cil(0.186, 0.182, 0.055, 16).scale(1, 1, 0.74), '#fbfaf4', [0, 0.93, 0]),
+      pieza(cinta(0.182, 0.9025, 0.187, 0.9575, 18).scale(1, 1, 0.74), '#fbfaf4'),
       pieza(new THREE.BoxGeometry(0.07, 0.06, 0.015), ORO, [0, 0.93, 0.139], [0, 0, 0], METAL),
     );
     for (let i = 0; i < (detalle === 'alto' ? 4 : 0); i++) {
@@ -221,13 +226,13 @@ function cuerpo({ falda, pantalon = '#23222b', gala = false, blusa = false, ...c
     p.push(
       pieza(toro(0.075, 0.02, 6, 14), '#ffffff', [0, 1.42, 0.008], [Math.PI / 2 + 0.2, 0, 0], TELA),
       pieza(new THREE.BoxGeometry(0.028, 0.36, 0.01), '#e9e4d8', [0, 1.17, 0.156], [-0.1, 0, 0]),
-      pieza(cil(0.176, 0.176, 0.04, 14).scale(1, 1, 0.74), '#3a2a20', [0, 0.87, 0]),
+      pieza(cinta(0.177, 0.85, 0.178, 0.89, 18).scale(1, 1, 0.74), '#3a2a20'),
     );
   }
   if (falda === 'corta') {
     p.push(
       pieza(new THREE.CylinderGeometry(0.172, 0.37, 0.46, detalle === 'bajo' ? 12 : 24, detalle === 'bajo' ? 1 : 3), '#ffffff', [0, 0.72, 0], [0, 0, 0], { tinte: 1, parte: 3 }),
-      pieza(new THREE.CylinderGeometry(0.353, 0.374, 0.045, detalle === 'bajo' ? 12 : 24, 1), gala ? ORO : '#fbfaf4', [0, 0.515, 0], [0, 0, 0], { parte: 3 }),
+      pieza(new THREE.CylinderGeometry(0.357, 0.377, 0.045, detalle === 'bajo' ? 12 : 24, 1), gala ? ORO : '#fbfaf4', [0, 0.515, 0], [0, 0, 0], { parte: 3 }),
     );
   }
   if (falda === 'baile') {
@@ -237,7 +242,7 @@ function cuerpo({ falda, pantalon = '#23222b', gala = false, blusa = false, ...c
       pieza(new THREE.CylinderGeometry(0.478, 0.512, 0.035, 40, 1), '#ffc62e', [0, 0.603, 0], [0, 0, 0], { parte: 3 }),
       pieza(new THREE.CylinderGeometry(0.55, 0.584, 0.035, 40, 1), '#fbfaf4', [0, 0.533, 0], [0, 0, 0], { parte: 3 }),
       pieza(new THREE.CylinderGeometry(0.64, 0.71, 0.075, 40, 1), '#fbfaf4', [0, 0.44, 0], [0, 0, 0], { parte: 3 }),
-      pieza(cil(0.186, 0.184, 0.075, 16).scale(1, 1, 0.8), '#f0327c', [0, 0.955, 0]),
+      pieza(cinta(0.186, 0.9175, 0.191, 0.9925, 18).scale(1, 1, 0.8), '#f0327c'),
     );
   }
   if (blusa) {
@@ -394,8 +399,8 @@ const constructores: Record<Tipo, () => THREE.BufferGeometry[]> = {
   ruana: () => [
     ...cuerpo({ sombrero: 'toquilla', bigote: true, pantalon: '#2f2a2a' }),
     pieza(new THREE.CylinderGeometry(0.13, 0.47, 0.6, 22, 3).scale(1, 1, 0.8), '#ffffff', [0, 1.13, 0], [0, 0, 0], TELA),
-    pieza(new THREE.CylinderGeometry(0.4, 0.43, 0.05, 22, 1).scale(1, 1, 0.81), '#fbf3da', [0, 0.92, 0]),
-    pieza(new THREE.CylinderGeometry(0.33, 0.35, 0.03, 22, 1).scale(1, 1, 0.81), '#fbf3da', [0, 1.02, 0]),
+    pieza(new THREE.CylinderGeometry(0.412, 0.44, 0.05, 22, 1).scale(1, 1, 0.8), '#fbf3da', [0, 0.92, 0]),
+    pieza(new THREE.CylinderGeometry(0.361, 0.378, 0.03, 22, 1).scale(1, 1, 0.8), '#fbf3da', [0, 1.02, 0]),
     ...[-1, 1].map((s) => pieza(esf(0.05, 8), '#fff', [0.36 * s, 0.84, 0.12], [0, 0, 0], PIEL)),
   ],
   // Bandera de Nariño: amarillo arriba y verde abajo.

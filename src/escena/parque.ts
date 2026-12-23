@@ -362,7 +362,8 @@ export function pisosParque(ligero: boolean): THREE.Group {
       }),
     }),
   );
-  piso.position.y = 0.04;
+  // Por debajo del asfalto: donde se montan, a la misma altura, parpadeaban.
+  piso.position.y = 0.02;
   const sol = new THREE.Mesh(
     new THREE.CircleGeometry(8.68, 56).rotateX(-Math.PI / 2),
     new THREE.MeshStandardMaterial({

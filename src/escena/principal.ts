@@ -121,7 +121,7 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   escena.environmentIntensity = 0.42;
-  const camara = new THREE.PerspectiveCamera(48, 1, 0.05, 1400);
+  const camara = new THREE.PerspectiveCamera(48, 1, 0.2, 1400);
   escena.add(camara);
 
   await document.fonts.load('900 40px "Anybody Variable"').catch(() => {});

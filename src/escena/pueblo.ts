@@ -48,7 +48,10 @@ export function crearValle(semilla: number, claro: number, lado = 760, seg = 190
 const FACHADAS = ['#f4ede0', '#e8a83a', '#4f9f86', '#d9743f', '#6fa9d6', '#efe3c4', '#86a83a', '#b9795c', '#f7f3ea', '#3d86c6', '#c9cdd0', '#ad6d52'];
 const MADERAS = ['#5b3222', '#1e5a4e', '#7a2230', '#27426b', '#3b2a22'];
 
-/** Casa de frente hacia +z, con la fachada en z = 0. */
+/**
+ * Casa de frente hacia +z, con la fachada en z = 0. Cada capa sale al menos 3 cm más que
+ * la de atrás; más juntas, de lejos parpadean.
+ */
 function casa(r: () => number, ancho: number, pisos: number): THREE.BufferGeometry[] {
   const p: THREE.BufferGeometry[] = [];
   const h = pisos * 2.9;
@@ -57,7 +60,7 @@ function casa(r: () => number, ancho: number, pisos: number): THREE.BufferGeomet
   const madera = MADERAS[Math.floor(r() * MADERAS.length)];
   p.push(
     pieza(caja(ancho, h, fondo), color, [0, h / 2, -fondo / 2]),
-    pieza(caja(ancho, 0.7, 0.08), madera, [0, 0.35, 0.03]),
+    pieza(caja(ancho, 0.7, 0.08), madera, [0, 0.35, 0]),
   );
   if (pisos < 3 && r() < 0.5) {
     // Teja de barro a dos aguas, con alero sobre el andén.
@@ -79,14 +82,14 @@ function casa(r: () => number, ancho: number, pisos: number): THREE.BufferGeomet
       const x = -ancho / 2 + (i + 0.5) * (ancho / n);
       const y = piso * 2.9;
       if (piso === 0 && i === puerta) {
-        p.push(pieza(caja(1.25, 2.3, 0.1), '#f7f2e6', [x, 1.15, 0.04]), pieza(caja(1, 2.15, 0.14), madera, [x, 1.08, 0.05]));
+        p.push(pieza(caja(1.25, 2.3, 0.1), '#f7f2e6', [x, 1.15, 0.03]), pieza(caja(1, 2.15, 0.14), madera, [x, 1.08, 0.05]));
         continue;
       }
       if (piso === 0 && r() < 0.35) {
         // Local con toldo.
         const toldo = ['#d8303f', '#2456c9', '#f0b429', '#1f8a5b'][Math.floor(r() * 4)];
         p.push(
-          pieza(caja(1.6, 2.1, 0.1), '#ffdf9a', [x, 1.05, 0.03], [0, 0, 0], { luz: 1 }),
+          pieza(caja(1.6, 2.1, 0.1), '#ffdf9a', [x, 1.05, 0.05], [0, 0, 0], { luz: 1 }),
           pieza(caja(1.9, 0.07, 1.1), toldo, [x, 2.35, 0.5], [0.32, 0, 0]),
         );
         continue;
@@ -95,7 +98,7 @@ function casa(r: () => number, ancho: number, pisos: number): THREE.BufferGeomet
       p.push(
         pieza(caja(1.05, 1.35, 0.08), '#f7f2e6', [x, y + 1.65, 0.03]),
         pieza(caja(0.82, 1.12, 0.1), prende > 0.5 ? '#8a7d68' : '#33475a', [x, y + 1.65, 0.05], [0, 0, 0], { luz: prende * 2 }),
-        pieza(caja(0.05, 1.12, 0.12), '#f7f2e6', [x, y + 1.65, 0.06]),
+        pieza(caja(0.05, 1.12, 0.12), '#f7f2e6', [x, y + 1.65, 0.08]),
       );
     }
     if (piso > 0 && r() < 0.65) {
