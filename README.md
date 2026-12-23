@@ -3,7 +3,7 @@
 Recorrido 3D interactivo por el **Concurso Departamental de Bandas Musicales de Samaniego** (Nariño, Colombia).
 Hecho con [Astro](https://astro.build) y [Three.js](https://threejs.org).
 
-**Sitio:** https://bandas-samaniego.danielduartemora27.workers.dev
+**Sitio:** https://bandas-samaniego.pages.dev
 
 ![Portada](docs/portada.jpg)
 
