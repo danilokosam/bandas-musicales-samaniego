@@ -5,6 +5,7 @@ import { CAPITULOS, INSTRUMENTOS } from '../data/contenido';
 import { EDICIONES, HISTORIAL } from '../data/tipos';
 import { crearCielo, crearPolvora, type Hora } from './cielo';
 import { crearBombos, crearEspejo, crearMapa } from './mapa';
+import { crearConfeti, crearHaces } from './fiesta';
 import { Gente, type Persona, type Tipo } from './musicos';
 import { crearOrigen } from './origen';
 import { TARIMA, crearPueblo } from './pueblo';
@@ -23,7 +24,6 @@ interface Toma {
   salida?: [P3, P3];
   entrada?: [P3, P3];
   foco: P3;
-  volumen: number;
 }
 
 const SOLISTA: P3 = [-0.95, 0.03, 8.6];
@@ -39,7 +39,6 @@ const TOMAS: Toma[] = [
     hasta: [[-1.2, 1.95, 11.9], [-1.4, 2.95, 4]],
     salida: [[BOCA[0], BOCA[1] - 0.02, BOCA[2] + 0.12], [BOCA[0], BOCA[1], BOCA[2] - 3]],
     foco: [-2, 0, -4],
-    volumen: 0.8,
   },
   {
     lugar: 'origen',
@@ -48,7 +47,6 @@ const TOMAS: Toma[] = [
     desde: [[-3, 3.7, 16.5], [0, 2.9, 0]],
     hasta: [[4.5, 3.2, 14.5], [0, 2.7, 0]],
     foco: [0, 0, 3],
-    volumen: 0.55,
   },
   {
     lugar: 'pueblo',
@@ -56,7 +54,6 @@ const TOMAS: Toma[] = [
     desde: [[28.2, 1.65, 17], [31.3, 2.5, 34]],
     hasta: [[29.6, 4.4, 11], [31.4, 1.7, 30]],
     foco: [31, 0, 32],
-    volumen: 0.85,
   },
   {
     lugar: 'pueblo',
@@ -64,7 +61,6 @@ const TOMAS: Toma[] = [
     desde: [[1.5, 4.6, 1.6], [6, 3.5, -16]],
     hasta: [[9.5, 4.2, -0.6], [6, 3.3, -16]],
     foco: [TARIMA.x, 0, TARIMA.z + 6],
-    volumen: 0.95,
   },
   {
     lugar: 'pueblo',
@@ -72,7 +68,6 @@ const TOMAS: Toma[] = [
     desde: [[4.5, 2.7, 17.4], [-3.2, 1.7, 5]],
     hasta: [[-7, 5.4, 18.4], [-3, 1.1, 5]],
     foco: [-3, 0, 4],
-    volumen: 0.8,
   },
   {
     lugar: 'mapa',
@@ -80,7 +75,6 @@ const TOMAS: Toma[] = [
     desde: [[-4, 34, 31], [1.5, 0, 0.5]],
     hasta: [[8, 28, 33], [1.5, 0, 0.5]],
     foco: [0, 0, 0],
-    volumen: 0.45,
   },
   {
     lugar: 'mapa',
@@ -88,7 +82,6 @@ const TOMAS: Toma[] = [
     desde: [[BOMBOS[0] - 1.5, BOMBOS[1] + 1.1, BOMBOS[2] + 16.5], [BOMBOS[0], BOMBOS[1], BOMBOS[2]]],
     hasta: [[BOMBOS[0] + 1.5, BOMBOS[1] + 1.1, BOMBOS[2] + 16.5], [BOMBOS[0], BOMBOS[1], BOMBOS[2]]],
     foco: [BOMBOS[0], 4, BOMBOS[2]],
-    volumen: 0.35,
   },
   {
     lugar: 'pueblo',
@@ -96,7 +89,6 @@ const TOMAS: Toma[] = [
     desde: [[1, 2.6, 21], [-1.5, 9, -12]],
     hasta: [[2, 7.5, 27], [-2, 12.5, -16]],
     foco: [0, 0, -4],
-    volumen: 0.95,
   },
 ];
 
@@ -116,7 +108,7 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = !ligero;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-  let dpr = Math.min(devicePixelRatio, ligero ? 1.6 : 1.75);
+  let dpr = Math.min(devicePixelRatio, ligero ? 1.5 : 1.75);
   renderer.setPixelRatio(dpr);
 
   const escena = new THREE.Scene();
@@ -140,13 +132,16 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
   lugares.pueblo.add(solista.grupo);
   const polvora = crearPolvora(ligero ? 8 : 14, ligero ? 170 : 280);
   lugares.pueblo.add(polvora.grupo);
+  const confeti = crearConfeti(ligero ? 110 : 260);
+  const haces = crearHaces(TARIMA.x, 8.6, TARIMA.z + 1);
+  lugares.pueblo.add(confeti.malla, haces.grupo);
   const luces: [THREE.PointLight, number][] = [];
   for (const [x, y, z, color, fuerza, alcance] of [
     [TARIMA.x, 6.8, TARIMA.z + 4, '#ffcf8a', 260, 34],
     [-8, 7, 8, '#ffb45e', 210, 38],
     [14, 7, 8, '#ffb45e', 170, 36],
     [-10, 5, -23, '#ff9ec2', 200, 34],
-  ] as const) {
+  ].slice(0, ligero ? 2 : 4) as [number, number, number, string, number, number][]) {
     const l = new THREE.PointLight(color, 0, alcance, 1.7);
     l.position.set(x, y, z);
     lugares.pueblo.add(l);
@@ -241,20 +236,28 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
   // --- Desplazamiento ---------------------------------------------------------
   const secciones = CAPITULOS.map((c) => document.getElementById(c.id)!);
   let centros: number[] = [];
+  let finMain = Infinity;
+  let [ancho, alto, dprPuesto] = [0, 0, 0];
   const medir = () => {
     const w = lienzoEl.clientWidth;
     const h = lienzoEl.clientHeight;
-    renderer.setSize(w, h, false);
+    // Al esconderse la barra del navegador cambia la ventana, no el lienzo: no lo recreamos.
+    if (w !== ancho || h !== alto || dpr !== dprPuesto) {
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(w, h, false);
+      [ancho, alto, dprPuesto] = [w, h, dpr];
+    }
     camara.aspect = w / h;
     const vertical = w / h < 0.9;
     camara.fov = vertical ? 64 : 48;
     // El panel ocupa la izquierda (o la parte baja en el celular): corremos el encuadre.
     if (w >= 900) camara.setViewOffset(w, h, -w * 0.17, 0, w, h);
-    else if (vertical) camara.setViewOffset(w, h, 0, h * 0.2, w, h);
-    else camara.clearViewOffset();
+    else if (vertical) camara.setViewOffset(w, h, 0, h * 0.14, w, h);
+    else camara.setViewOffset(w, h, -w * 0.22, h * 0.06, w, h);
     camara.updateProjectionMatrix();
     uIris.aspecto.value = w / h;
     centros = secciones.map((s) => s.offsetTop + s.offsetHeight / 2);
+    finMain = secciones.at(-1)!.offsetTop + secciones.at(-1)!.offsetHeight;
   };
   medir();
   // Cambiar el tamaño borra el lienzo: se aplica al empezar el cuadro, nunca después de dibujar.
@@ -273,19 +276,28 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
   let salto = 0; // cierre extra del iris al saltar desde el menú
   let saltando = false;
 
+  const ir = (i: number, enfocar = true) => {
+    const s = secciones[i];
+    // Al vecino se llega viajando; a uno lejano, de un salto.
+    const cerca = Math.abs(i - capitulo) === 1 && !reducido;
+    scrollTo({ top: s.offsetTop + s.offsetHeight / 2 - innerHeight / 2, behavior: cerca ? 'smooth' : 'instant' });
+    history.replaceState(null, '', `#${CAPITULOS[i].id}`);
+    if (enfocar) s.querySelector<HTMLElement>('h1, h2')?.focus({ preventScroll: true });
+  };
   const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('[data-ir]')];
   for (const a of enlaces) {
     a.addEventListener('click', (e) => {
       const i = CAPITULOS.findIndex((c) => c.id === a.dataset.ir);
       if (i < 0) return;
       e.preventDefault();
-      const s = secciones[i];
-      scrollTo({ top: s.offsetTop + s.offsetHeight / 2 - innerHeight / 2, behavior: 'instant' });
-      history.replaceState(null, '', `#${CAPITULOS[i].id}`);
-      const t = s.querySelector<HTMLElement>('h1, h2');
-      t?.focus({ preventScroll: true });
+      ir(i);
     });
   }
+  $('#atras')!.addEventListener('click', () => ir(Math.max(0, capitulo - 1), false));
+  $('#sigue')!.addEventListener('click', () => {
+    if (capitulo < secciones.length - 1) ir(capitulo + 1, false);
+    else $('#guia')!.scrollIntoView({ behavior: reducido ? 'instant' : 'smooth' });
+  });
 
   // Con el teclado se puede llegar a un control de otro capítulo: lo traemos a la vista.
   secciones.forEach((s) =>
@@ -468,7 +480,17 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
   const foco = new THREE.Vector3();
   const giroMira = new THREE.Vector2();
   const nav = [...document.querySelectorAll<HTMLElement>('nav [data-ir]')];
-  const titulo = $('#titulo');
+  const titulo = $('#titulo span:last-child');
+  // El estado del menú y de los paneles solo se toca al cambiar de capítulo.
+  const marcar = () => {
+    document.documentElement.dataset.capitulo = CAPITULOS[capitulo].id;
+    nav.forEach((n, k) => (k === capitulo ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current')));
+    secciones.forEach((s, k) => s.classList.toggle('activo', k === capitulo));
+    $('#aqui b')!.textContent = CAPITULOS[capitulo].nombre;
+    $('#aqui span')!.textContent = `${capitulo + 1} de ${CAPITULOS.length}`;
+    $<HTMLButtonElement>('#atras')!.disabled = capitulo === 0;
+  };
+  marcar();
   let antes = performance.now();
   let tiempo = 0;
   let proximoCohete = 0;
@@ -488,14 +510,26 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
     }
   };
 
+  let ultimoScroll = 0;
+  let enPie = false;
+  addEventListener('scroll', () => (ultimoScroll = performance.now()), { passive: true });
+
   const cuadro = (ahora: number) => {
+    // Con el pie de página encima no hay nada que dibujar.
+    if (scrollY >= finMain - 8 !== enPie) {
+      enPie = !enPie;
+      document.documentElement.classList.toggle('pie', enPie);
+    }
+    if (enPie && antes) return;
+    // En el celular: 60 cuadros al moverse y 30 en reposo, para no calentar el equipo.
+    const quieto = ligero && ahora - ultimoScroll > 700 && !saltando && Math.abs(leer() - p) < 0.002;
+    if (ligero && ahora - antes < (quieto ? 30 : 10.5)) return;
     const dt = Math.min(0.05, (ahora - antes) / 1000);
     const real = ahora - antes;
     antes = ahora;
     tiempo += dt;
     if (sucio) {
       sucio = false;
-      renderer.setPixelRatio(dpr);
       medir();
     }
 
@@ -524,11 +558,8 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
       lienzoEl.style.cursor = '';
       if (capitulo === 5) elegirMunicipio(selMun.value);
       if (capitulo === 7) proximoCohete = 0;
-      banda.nivel(TOMAS[capitulo].volumen);
+      marcar();
     }
-    nav.forEach((n, k) => (k === capitulo ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current')));
-    secciones.forEach((s, k) => s.classList.toggle('activo', k === capitulo));
-    document.documentElement.dataset.capitulo = CAPITULOS[capitulo].id;
 
     // Cámara.
     let cierre = 0;
@@ -557,8 +588,14 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
     }
     if (camara.aspect < 0.9) {
       // En vertical tomamos distancia para que quepa la escena.
-      const lejos = [1.2, 1.12, 1.05, 1.3, 1.25, 1.28, 1.22, 1.05][capitulo];
+      const distancias = [1.12, 1.12, 0.95, 1.3, 1.15, 1.28, 1.2, 1.05];
+      const q = suave(f, 0.24, 0.76);
+      const lejos = THREE.MathUtils.lerp(distancias[i], distancias[j], q);
+      // El cartel del palmarés es alto: el bombo sube en pantalla.
+      const sube = 3.1 * THREE.MathUtils.lerp(+(i === 6), +(j === 6), q);
       if (!(corte && f > 0.22 && f < 0.8)) pos.sub(obj).multiplyScalar(lejos).add(obj);
+      pos.y -= sube;
+      obj.y -= sube;
     }
     giroMira.lerp(mira, 1 - Math.exp(-3 * dt));
     camara.position.copy(pos);
@@ -590,12 +627,13 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
     if (!reducido) uniformes.uPulso.value = pulso;
     banda.avisar();
     golpe = THREE.MathUtils.damp(golpe, 0, 7, dt);
-    if (titulo && !reducido) titulo.style.setProperty('--golpe', banda.sonando ? golpe.toFixed(3) : '0');
+    if (titulo && !reducido && capitulo === 0) titulo.style.transform = `scaleX(${(1 + (banda.sonando ? golpe : 0) * 0.07).toFixed(3)})`;
 
     if (lugar === 'pueblo') {
-      const cerca = (k: number) => Math.abs(p - k) < 0.85;
-      pueblo.desfile.grupo.visible = capitulo < 3;
-      pueblo.danza.grupo.visible = cerca(4);
+      pueblo.mostrar(p);
+      confeti.malla.visible = !reducido && (capitulo === 0 || capitulo === 2 || capitulo === 4 || capitulo === 7);
+      if (confeti.malla.visible) confeti.animar(tiempo, camara.position, noche);
+      haces.animar(reducido ? 0 : tiempo, noche, golpe);
       solista.grupo.visible = p < 0.55;
       pueblo.animar(tiempo, dt, reducido ? 0 : pulso, reducido);
       if (saltos.size) {
@@ -638,7 +676,7 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
         anclaRotulo = null;
       } else {
         const v = anclaRotulo().project(camara);
-        rotulo.style.transform = `translate(${(((v.x + 1) / 2) * lienzoEl.clientWidth).toFixed(1)}px, ${(((1 - v.y) / 2) * lienzoEl.clientHeight).toFixed(1)}px) translate(-50%, -100%)`;
+        rotulo.style.transform = `translate(${(((v.x + 1) / 2) * ancho).toFixed(1)}px, ${(((1 - v.y) / 2) * alto).toFixed(1)}px) translate(-50%, -100%)`;
         rotulo.style.visibility = v.z > 1 ? 'hidden' : '';
       }
     }
@@ -646,9 +684,9 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
     renderer.render(escena, camara);
 
     // Si el equipo no da, bajamos la resolución antes que la fluidez.
-    if (++cuadros > 40 && real < 200) {
+    if (++cuadros > 40 && real < 200 && !quieto) {
       lentos = real > 27 ? lentos + 1 : Math.max(0, lentos - 0.5);
-      if (lentos > 45 && dpr > 0.8) {
+      if (lentos > (ligero ? 18 : 45) && dpr > 0.8) {
         dpr = Math.max(0.8, dpr * 0.8);
         sucio = true;
         lentos = 0;
@@ -675,6 +713,25 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
     lugares.mapa.add(bombos.grupo, pie);
     bombos.elegir(edicion, false);
     mapa.resaltar(selMun.value);
+    // Shaders y texturas se preparan de a poco ahora, y no de golpe al llegar.
+    for (const n of ['origen', 'mapa'] as const) {
+      const antesVisible = Object.values(lugares).map((g) => g.visible);
+      for (const g of Object.values(lugares)) g.visible = g === lugares[n];
+      const listo = renderer.compileAsync(escena, camara);
+      Object.values(lugares).forEach((g, k) => (g.visible = antesVisible[k]));
+      await listo;
+    }
+    const mapas = new Set<THREE.Texture>();
+    for (const n of ['origen', 'mapa'] as const) {
+      lugares[n].traverse((o) => {
+        const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+        if (m?.map) mapas.add(m.map);
+      });
+    }
+    for (const t of mapas) {
+      renderer.initTexture(t);
+      await siguienteCuadro();
+    }
   };
   // Si la visita empieza en un capítulo lejano, no mostramos un lugar vacío.
   if (TOMAS[Math.max(0, Math.round(p))].lugar !== 'pueblo') await conocerResto();

@@ -148,7 +148,7 @@ export function crearOrigen(ligero: boolean) {
   const publico: Persona[] = Array.from({ length: n }, () => {
     const x = (r() - 0.5) * 24;
     return {
-      tipo: (r() < 0.62 ? 'publico' : 'publica') as Tipo,
+      tipo: (r() < 0.4 ? 'ruana' : r() < 0.5 ? 'publico' : 'publica') as Tipo,
       x,
       z: 7 + Math.pow(r(), 1.3) * 9 + Math.abs(x) * 0.06,
       giro: Math.PI + x * 0.05 + (r() - 0.5) * 0.5,
@@ -157,8 +157,8 @@ export function crearOrigen(ligero: boolean) {
       fase: r() * 6,
     };
   }).filter((q) => Math.abs(q.x) > 2.1);
-  const gBanda = new Gente(banda);
-  grupo.add(gBanda.grupo, new Gente(publico, !ligero).grupo);
+  const gBanda = new Gente(banda, !ligero, ligero ? 'medio' : 'alto');
+  grupo.add(gBanda.grupo, new Gente(publico, !ligero, 'bajo').grupo);
 
   return {
     grupo,

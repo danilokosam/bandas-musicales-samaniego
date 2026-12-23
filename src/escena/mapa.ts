@@ -122,14 +122,18 @@ export function crearBombos(): Bombos {
     Puerres: '#c22f3d', Samaniego: '#f0327c', 'Los Andes': '#1c6f86', Pasto: '#2b46d6', Imués: '#d98a1f', Pupiales: '#1f7a55', Gualmatán: '#6a3fa0', Ancuyá: '#2f8f7a',
   };
   const y0 = -((EDICIONES.length - 1) * PASO) / 2;
+  // Los bombos del mismo color comparten figura.
+  const figuras = new Map<string, THREE.BufferGeometry>();
+  const cuero = new THREE.CircleGeometry(0.9, 40);
   EDICIONES.forEach((e, i) => {
     const apagado = e.estado === 'no-realizada';
     const sin = e.estado === 'sin-datos';
     const g = ganador(e);
     const color = apagado ? '#1b1b20' : sin ? '#8b8f98' : (g?.municipio && COLOR[g.municipio]) || '#a4602c';
-    const m = new THREE.Mesh(unir(bomboPiezas(color, apagado)), material);
+    if (!figuras.has(color)) figuras.set(color, unir(bomboPiezas(color, apagado)));
+    const m = new THREE.Mesh(figuras.get(color)!, material);
     const parche = new THREE.Mesh(
-      new THREE.CircleGeometry(0.9, 40),
+      cuero,
       new THREE.MeshStandardMaterial({
         roughness: 0.9,
         map: lienzo(256, 256, (c, w) => {

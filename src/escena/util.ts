@@ -9,15 +9,18 @@ export interface Acabado {
   tinte?: 0 | 1 | 2;
   /** Cuánto se enciende de noche (ventanas, bombillos). */
   luz?: number;
-  /** 0 = fijo, 1 = pierna izquierda, 2 = pierna derecha, 3 = falda. */
-  parte?: 0 | 1 | 2 | 3;
+  /**
+   * Cómo se mueve: 0 fijo, 1 y 2 piernas, 3 falda, 4 y 5 brazos en alto,
+   * 6 y 7 baquetas, 8 platillos, 9 ojos (parpadean), 10 bandera.
+   */
+  parte?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 }
 
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 const _c = new THREE.Color();
 
-/** Pinta una geometría y la deja lista para fusionarse con `unir`. */
+/** Pinta una geometría recién creada (la modifica) y la deja lista para fusionarse con `unir`. */
 export function pieza(
   geo: THREE.BufferGeometry,
   color: THREE.ColorRepresentation,
@@ -25,7 +28,9 @@ export function pieza(
   rot: [number, number, number] = [0, 0, 0],
   acabado: Acabado = {},
 ): THREE.BufferGeometry {
-  const g = geo.index ? geo.toNonIndexed() : geo.clone();
+  // Con índice, cada vértice compartido se procesa una sola vez: menos carga y menos GPU.
+  const g = geo;
+  if (!g.index) g.setIndex(Array.from({ length: g.attributes.position.count }, (_, i) => i));
   g.applyMatrix4(
     new THREE.Matrix4().compose(
       V(...pos),
@@ -64,15 +69,14 @@ export function mover(
   ry = 0,
   s = 1,
 ): THREE.BufferGeometry {
-  return g
-    .clone()
-    .applyMatrix4(
+  // copy() sobre una geometría vacía: clone() volvería a construir la figura completa.
+  return new THREE.BufferGeometry().copy(g).applyMatrix4(
       new THREE.Matrix4().compose(
         V(x, y, z),
         new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), ry),
         V(s, s, s),
       ),
-    );
+  );
 }
 
 /** Tubo de radio variable: la base de todos los metales y maderas. */
@@ -165,6 +169,9 @@ export function fbm(x: number, y: number, octavas = 4) {
   return r;
 }
 
+/** Altura de los ojos: ahí se cierra el párpado. */
+export const OJO_Y = 1.652;
+
 /** Uniformes compartidos por toda la escena. */
 export const uniformes = {
   uNoche: { value: 0 },
@@ -214,21 +221,49 @@ export function crearMaterial(instanciado: boolean, plano = false) {
         `#include <begin_vertex>
         ${
           instanciado
-            ? `float fase = uPulso * 3.14159265 + aMarcha.x;
+            ? `const float OJO_Y = ${OJO_Y.toFixed(4)};
+        float fase = uPulso * 3.14159265 + aMarcha.x;
         if (aDatos.w > 0.5 && aDatos.w < 2.5) {
           float lado = aDatos.w < 1.5 ? 1.0 : -1.0;
           float ang = sin(fase) * 0.55 * lado * aMarcha.y;
+          // La rodilla se dobla cuando la pierna pasa adelante.
+          if (transformed.y < 0.47) {
+            float rod = max(0.0, cos(fase) * lado) * 0.95 * aMarcha.y;
+            vec2 q = vec2(transformed.y - 0.47, transformed.z);
+            transformed.y = 0.47 + q.x * cos(rod) + q.y * sin(rod);
+            transformed.z = q.y * cos(rod) + q.x * sin(rod);
+          }
           float y = transformed.y - 0.86;
-          transformed.y = 0.86 + y * cos(ang) + max(0.0, sin(ang)) * 0.05;
-          transformed.z += -y * sin(ang);
+          float z = transformed.z;
+          transformed.y = 0.86 + y * cos(ang) + z * sin(ang);
+          transformed.z = z * cos(ang) - y * sin(ang);
         } else {
+          float w = aDatos.w;
+          if (w > 3.5 && w < 5.5) {
+            float lado = w < 4.5 ? 1.0 : -1.0;
+            float alto = max(0.0, transformed.y - 1.3);
+            transformed.x += sin(fase + lado * 0.5) * alto * 0.3;
+            transformed.y += abs(sin(fase)) * alto * 0.12;
+          } else if (w > 5.5 && w < 7.5) {
+            float turno = w < 6.5 ? 0.0 : 3.14159265;
+            transformed.y += max(0.0, sin(fase * 2.0 + turno)) * 0.13 * smoothstep(0.08, 0.42, transformed.z);
+          } else if (w > 7.5 && w < 8.5) {
+            transformed.x += sign(transformed.x) * (0.5 + 0.5 * cos(fase * 2.0)) * 0.11 * smoothstep(0.08, 0.42, transformed.z);
+          } else if (w > 8.5 && w < 9.5) {
+            float ojo = fract(uPulso * 0.17 + float(gl_InstanceID) * 0.618);
+            transformed.y = mix(transformed.y, OJO_Y, 0.88 * step(0.965, ojo) * step(0.001, uPulso));
+          } else if (w > 9.5) {
+            float l = transformed.x - 0.3;
+            transformed.z += sin(l * 7.0 - uPulso * 5.0 + aMarcha.x) * 0.13 * l;
+            transformed.y += sin(l * 5.0 - uPulso * 4.0) * 0.05 * l;
+          }
           float vaiven = sin(fase) * 0.045;
           transformed.x += vaiven * (transformed.y - 0.2);
           transformed.y += abs(cos(fase)) * 0.045 * (0.4 + aMarcha.y);
-          if (aDatos.w > 2.5) {
+          if (w > 2.5 && w < 3.5) {
             float onda = (0.95 - transformed.y) * 0.22;
             float a = atan(transformed.z, transformed.x);
-            transformed.y += sin(a * 5.0 + fase * 2.0) * onda * 0.45;
+            transformed.y += sin(a * 5.0 + fase * 2.0) * onda * 0.55;
           }
         }`
             : ''
@@ -253,7 +288,14 @@ export function crearMaterial(instanciado: boolean, plano = false) {
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
-        totalEmissiveRadiance += diffuseColor.rgb * vLuz * uNoche * 1.5;`,
+        totalEmissiveRadiance += diffuseColor.rgb * vLuz * uNoche * 1.5;
+        ${
+          instanciado
+            ? `// Contraluz suave: despega a la gente del fondo.
+        float borde = pow(1.0 - saturate(dot(normalize(vViewPosition), normal)), 3.0);
+        totalEmissiveRadiance += (diffuseColor.rgb * 0.5 + vec3(0.12, 0.1, 0.08)) * borde * (0.55 + uNoche * 0.35);`
+            : ''
+        }`,
       );
   };
   m.customProgramCacheKey = () => `samaniego-${instanciado}-${plano}`;

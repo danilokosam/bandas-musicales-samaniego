@@ -1,6 +1,6 @@
 /**
- * La banda del sitio: una pieza original en 6/8, con aire de bambuco sureño,
- * sintetizada en vivo con Web Audio. No usa grabaciones de ninguna agrupación.
+ * La banda del sitio toca «La Guaneña», bambuco tradicional de Nariño, en un arreglo
+ * propio sintetizado en vivo con Web Audio. No usa grabaciones de ninguna agrupación.
  */
 export type Seccion =
   | 'clarinete'
@@ -21,35 +21,47 @@ const CORCHEA = TIEMPO / 3;
 
 type Nota = [altura: string | null, corcheas: number];
 
-const MELODIA_A: Nota[] = [
-  ['A4', 1], ['C5', 1], ['D5', 1], ['E5', 2], ['D5', 1],
-  ['E5', 1], ['G5', 1], ['E5', 1], ['D5', 2], ['C5', 1],
-  ['C5', 1], ['D5', 1], ['E5', 1], ['G5', 2], ['E5', 1],
-  ['D5', 1], ['E5', 1], ['D5', 1], ['B4', 2], ['G4', 1],
-  ['A4', 1], ['C5', 1], ['D5', 1], ['E5', 2], ['G5', 1],
-  ['A5', 2], ['G5', 1], ['E5', 2], ['D5', 1],
-  ['E5', 1], ['D5', 1], ['B4', 1], ['G#4', 2], ['B4', 1],
-  ['A4', 4], [null, 2],
+/* Melodía tradicional en la menor. Cada frase dura cuatro compases de seis corcheas. */
+const A: Nota[] = [
+  ['A5', 1], ['A5', 1], ['A5', 1], ['A5', 1], ['C6', 1], ['A5', 1],
+  ['G5', 1], ['G5', 1], ['G5', 1], ['G5', 1], ['A5', 1], ['G5', 1],
+  ['E5', 1], ['E5', 1], ['D5', 1], ['C5', 1], ['A4', 1], ['C5', 2], ['C5', 2],
 ];
-const MELODIA_B: Nota[] = [
-  ['A5', 2], ['A5', 1], ['C6', 2], ['A5', 1],
-  ['G5', 2], ['E5', 1], ['G5', 3],
-  ['D5', 1], ['E5', 1], ['G5', 1], ['B5', 2], ['G5', 1],
-  ['A5', 3], ['E5', 3],
-  ['A5', 1], ['G5', 1], ['E5', 1], ['C5', 2], ['D5', 1],
-  ['E5', 1], ['G5', 1], ['E5', 1], ['C5', 2], ['E5', 1],
-  ['D5', 1], ['C5', 1], ['B4', 1], ['G#4', 1], ['B4', 1], ['D5', 1],
-  ['C5', 1], ['B4', 1], ['A4', 4],
+const B: Nota[] = [
+  ['E5', 1], ['E5', 1], ['D5', 1], ['C5', 1], ['E5', 1], ['A5', 2], ['G5', 2], [null, 1], ['A5', 1], ['G5', 1],
+  ['E5', 1], ['E5', 1], ['D5', 1], ['C5', 1], ['A4', 1], ['C5', 2], ['C5', 2],
+];
+const C: Nota[] = [
+  ['A5', 4], ['C6', 1], ['A5', 1],
+  ['G5', 4], ['A5', 1], ['G5', 1],
+  ['E5', 1], ['A5', 1], ['G5', 1], ['E5', 2], ['D5', 1],
+];
+/* Finales de frase: completan el cuarto compás con la anacrusa de la que sigue. */
+const A_A: Nota[] = [[null, 1], ['C5', 1], ['E5', 1]];
+const A_B: Nota[] = [[null, 2], ['C5', 1]];
+const C_A: Nota[] = [['C5', 4], ['C5', 1], ['E5', 1]];
+const FIN: Nota[] = [[null, 3]];
+
+/** Quién lleva la melodía en cada frase. */
+type Papel = 'intro' | 'maderas' | 'metales' | 'todos';
+const FORMA: { notas: Nota[]; papel: Papel }[] = [
+  { notas: [[null, 22], ['C5', 1], ['E5', 1]], papel: 'intro' },
+  { notas: [...A, ...A_A], papel: 'maderas' },
+  { notas: [...A, ...A_B], papel: 'todos' },
+  { notas: [...B, ...A_B], papel: 'maderas' },
+  { notas: [...B, ...A_A], papel: 'todos' },
+  { notas: [...C, ...C_A], papel: 'metales' },
+  { notas: [...C, ...C_A], papel: 'todos' },
+  { notas: [...A, ...A_A], papel: 'metales' },
+  { notas: [...A, ...FIN], papel: 'todos' },
 ];
 const ACORDES: Record<string, string[]> = {
   Am: ['A2', 'E2', 'A3', 'C4', 'E4'],
   C: ['C3', 'G2', 'G3', 'C4', 'E4'],
-  G: ['G2', 'D3', 'G3', 'B3', 'D4'],
-  F: ['F2', 'C3', 'A3', 'C4', 'F4'],
-  E: ['E2', 'B2', 'G#3', 'B3', 'E4'],
 };
-const ARMONIA = ['Am', 'Am', 'C', 'G', 'Am', 'F', 'E', 'Am', 'F', 'C', 'G', 'Am', 'F', 'C', 'E', 'Am'];
-const COMPASES = 32; // AABB
+/* La misma vuelta en todas las frases. */
+const ARMONIA = ['Am', 'C', 'C', 'Am'];
+const COMPASES = FORMA.length * 4;
 
 const SEMITONO: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 function hz(nota: string, trans = 0) {
@@ -67,38 +79,30 @@ interface Evento {
   fuerza: number;
 }
 
-/** Tercera por debajo dentro de la escala: la segunda voz de las trompetas. */
-function tercera(nota: string) {
-  const escala = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-  const letra = nota[0];
-  const oct = Number(nota[nota.length - 1]);
-  const i = escala.indexOf(letra) - 2;
-  return i < 0 ? `${escala[i + 7]}${oct - 1}` : `${escala[i]}${oct}`;
-}
+/** Segunda voz: la nota del acorde que queda debajo, a una tercera o más. */
+const VOZ_BAJA: Record<string, string> = { C6: 'A5', A5: 'E5', G5: 'E5', E5: 'C5', D5: 'A4', C5: 'A4', A4: 'E4' };
 
 function partitura(): Evento[] {
   const ev: Evento[] = [];
-  const voz = (mel: Nota[], desde: number, vuelta: number) => {
-    let c = desde;
-    for (const [n, d] of mel) {
+  FORMA.forEach(({ notas, papel }, f) => {
+    let c = f * 24;
+    for (const [n, d] of notas) {
       if (n) {
-        ev.push({ corchea: c, dura: d, s: 'clarinete', nota: n, fuerza: 0.8 });
-        // Las trompetas entran en la repetición, a dos voces.
-        if (vuelta === 1) {
-          ev.push({ corchea: c, dura: d * 0.85, s: 'trompeta', nota: n, fuerza: 0.7 });
-          ev.push({ corchea: c, dura: d * 0.85, s: 'trompeta', nota: tercera(n), fuerza: 0.45 });
+        const maderas = papel !== 'metales';
+        const metales = papel !== 'maderas';
+        if (maderas) ev.push({ corchea: c, dura: d, s: 'clarinete', nota: n, fuerza: 0.85 });
+        if (metales) {
+          ev.push({ corchea: c, dura: d * 0.85, s: 'trompeta', nota: n, fuerza: 0.75 });
+          ev.push({ corchea: c, dura: d * 0.85, s: 'trompeta', nota: VOZ_BAJA[n], fuerza: 0.5 });
         }
+        if (papel === 'todos') ev.push({ corchea: c, dura: d, s: 'saxofon', nota: n, trans: -12, fuerza: 0.6 });
       }
       c += d;
     }
-  };
-  voz(MELODIA_A, 0, 0);
-  voz(MELODIA_A, 48, 1);
-  voz(MELODIA_B, 96, 0);
-  voz(MELODIA_B, 144, 1);
+  });
   for (let b = 0; b < COMPASES; b++) {
-    const parte = Math.floor(b / 16);
-    const ac = ACORDES[ARMONIA[(b % 8) + parte * 8]];
+    const { papel } = FORMA[Math.floor(b / 4)];
+    const ac = ACORDES[ARMONIA[b % 4]];
     const o = b * 6;
     ev.push({ corchea: o, dura: 1.8, s: 'sousafon', nota: ac[0], fuerza: 1 });
     ev.push({ corchea: o + 3, dura: 1, s: 'sousafon', nota: ac[1], fuerza: 0.8 });
@@ -106,9 +110,7 @@ function partitura(): Evento[] {
     for (const c of [2, 5]) for (const n of [ac[2], ac[3]]) ev.push({ corchea: o + c, dura: 0.8, s: 'trombon', nota: n, fuerza: 0.6 });
     // Contracanto del saxofón en arpegio.
     const arp = b % 2 ? [ac[4], ac[3], ac[2]] : [ac[2], ac[3], ac[4]];
-    [1, 2, 4].forEach((c, i) => ev.push({ corchea: o + c, dura: i === 2 ? 1.8 : 0.9, s: 'saxofon', nota: arp[i], fuerza: 0.6 }));
-    // Fanfarria corta de trompetas cuando no llevan la melodía.
-    if (Math.floor(b / 8) % 2 === 0 && b % 4 === 3) for (const c of [3, 4, 5]) ev.push({ corchea: o + c, dura: 0.6, s: 'trompeta', nota: ac[4], trans: 12, fuerza: 0.4 });
+    if (papel === 'maderas' || papel === 'metales') [1, 2, 4].forEach((c, i) => ev.push({ corchea: o + c, dura: i === 2 ? 1.8 : 0.9, s: 'saxofon', nota: arp[i], fuerza: 0.6 }));
     for (const [c, f] of [[0, 1], [2, 0.55], [3, 0.85]] as const) ev.push({ corchea: o + c, dura: 1, s: 'bombo', fuerza: f });
     const golpes = b % 8 === 7 ? [0.6, 0.5, 0.7, 0.7, 0.85, 1] : [0.35, 0.3, 0.9, 0.35, 0.35, 0.85];
     golpes.forEach((f, c) => ev.push({ corchea: o + c, dura: 1, s: 'redoblante', fuerza: f }));
@@ -154,7 +156,8 @@ export class Banda {
   private reloj = 0;
   private pulsoLibre = 0;
   private cola: { t: number; s: Seccion; f: number }[] = [];
-  private volumen = 0.8;
+  /** El mismo en todos los capítulos. */
+  private readonly volumen = 0.95;
 
   private preparar() {
     const ctx = new AudioContext({ latencyHint: 'playback' });
@@ -239,13 +242,6 @@ export class Banda {
     else this.activas.delete(s);
     const g = this.canales.get(s);
     if (g && this.ctx) g.gain.setTargetAtTime(activa ? 1 : 0, this.ctx.currentTime, 0.03);
-  }
-
-  /** Volumen general según la escena. */
-  nivel(v: number) {
-    if (Math.abs(v - this.volumen) < 0.01) return;
-    this.volumen = v;
-    if (this.sonando && this.ctx) this.maestro.gain.setTargetAtTime(v, this.ctx.currentTime, 0.4);
   }
 
   /** Despacha los avisos visuales que ya sonaron. */

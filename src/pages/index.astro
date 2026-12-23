@@ -2,7 +2,7 @@
 import '@fontsource-variable/anybody/standard.css';
 import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import '../styles/global.css';
-import { CAPITULOS, FUENTES, INSTRUMENTOS, REPO } from '../data/contenido';
+import { CAPITULOS, CATEGORIAS, FUENTES, INSTRUMENTOS, REPO } from '../data/contenido';
 import { EDICIONES, HISTORIAL, MUNICIPIOS } from '../data/tipos';
 
 const titulo = 'Samaniego suena | Concurso Departamental de Bandas Musicales';
@@ -52,9 +52,18 @@ const ultimo = EDICIONES.at(-1)!;
       </button>
     </header>
 
-    <nav aria-label="Capítulos">
+    <nav id="menu" aria-label="Capítulos">
       {CAPITULOS.map((c) => <a href={`#${c.id}`} data-ir={c.id}><span>{c.nombre}</span></a>)}
     </nav>
+
+    <div class="barra" role="group" aria-label="Recorrido">
+      <button type="button" class="nota" data-sonido="Encender la banda" aria-pressed="false">
+        <i aria-hidden="true"><s></s><s></s><s></s><s></s></i><span data-texto>Encender la banda</span>
+      </button>
+      <button type="button" id="atras" aria-label="Capítulo anterior">‹</button>
+      <button type="button" id="aqui" aria-expanded="false" aria-controls="menu"><b>Inicio</b><span>1 de {CAPITULOS.length}</span></button>
+      <button type="button" id="sigue" aria-label="Capítulo siguiente">›</button>
+    </div>
 
     <main>
       <section id="inicio" class="portada">
@@ -71,31 +80,33 @@ const ultimo = EDICIONES.at(-1)!;
       <section id="origen">
         <div class="panel">
           <h2 tabindex="-1">Una tarima sobre tanques de agua</h2>
-          <p>Ruby y Álvaro Santander Bastidas querían música de banda para las fiestas de San Martín de Porres. Traer bandas salía caro, así que propusieron un concurso.</p>
-          <p>El grupo organizador tuvo 52 días. Recogió la plata puerta a puerta, en cajas de cartón, y levantó la tarima en la plaza de mercado, sobre tanques llenos de agua y adornada con esteras.</p>
-          <p>Del 19 al 21 de agosto de 1983 tocaron seis bandas. Ganó la <strong>Banda 20 de Septiembre, de Puerres</strong>.</p>
+          <p>En agosto de 1983, un grupo de vecinos armó el primer concurso en 52 días. Tocaron seis bandas y ganó la <strong>Banda 20 de Septiembre, de Puerres</strong>.</p>
+          <p class="mas">Ruby y Álvaro Santander Bastidas querían música de banda para las fiestas de San Martín de Porres. Traer bandas salía caro, así que propusieron un concurso.</p>
+          <p class="mas">Recogieron la plata puerta a puerta, en cajas de cartón, y levantaron la tarima en la plaza de mercado, sobre tanques llenos de agua y adornada con esteras.</p>
+          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
         </div>
       </section>
 
       <section id="desfile">
         <div class="panel">
           <h2 tabindex="-1">La calle es de las bandas</h2>
-          <p>La fiesta se abre con el desfile. Las delegaciones cruzan el pueblo tocando, y la gente las espera en los andenes con melcocha, choclo asado y helado de paila.</p>
+          <p class="mas">La fiesta se abre con el desfile. Las delegaciones cruzan el pueblo tocando, y la gente las espera en los andenes con melcocha, choclo asado y helado de paila.</p>
           <dl class="cifras">
             <div><dt>bandas en 2026</dt><dd>30</dd></div>
             <div><dt>artistas cada año, aproximadamente</dt><dd>3.000</dd></div>
           </dl>
           <p class="pista">Toca a un músico para escuchar su instrumento.</p>
+          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
         </div>
       </section>
 
       <section id="banda">
         <div class="panel">
           <h2 tabindex="-1">Arma tu banda</h2>
-          <p>Quita y suma secciones para oír qué hace cada una. También puedes tocarlas en la tarima.</p>
+          <p>Suena «La Guaneña». Quita y suma secciones para oír qué hace cada una.</p>
           <div class="secciones" role="group" aria-label="Secciones de la banda">
             {INSTRUMENTOS.map((i) => (
-              <button type="button" data-seccion={i.id} aria-pressed="true"><b>{i.nombre}</b><span>{i.papel}</span></button>
+              <button type="button" data-seccion={i.id} aria-pressed="true"><b><span class="largo">{i.nombre}</span><span class="corto">{i.corto}</span></b><span class="papel">{i.papel}</span></button>
             ))}
           </div>
           <button class="texto" type="button" data-todos>Dejar solo la percusión</button>
@@ -106,27 +117,29 @@ const ultimo = EDICIONES.at(-1)!;
         <div class="panel">
           <h2 tabindex="-1">Sombreros al aire</h2>
           <p>Desde el año 2000, el concurso comparte la fiesta con el Encuentro Internacional de Danzas Folclóricas. Los tríos se sumaron después, como abrebocas.</p>
-          <p>En 2025, la tarde del sábado fue para las danzas tradicionales: las faldas y los sombreros se tomaron el pueblo antes de la noche de papayeras.</p>
+          <p class="mas">En 2025, la tarde del sábado fue para las danzas tradicionales: las faldas y los sombreros se tomaron el pueblo antes de la noche de papayeras.</p>
+          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
         </div>
       </section>
 
       <section id="municipios">
         <div class="panel">
           <h2 tabindex="-1">Todo Nariño llega a Samaniego</h2>
-          <p>Cada municipio crece según sus primeros puestos documentados desde 1983, sumando todas las categorías. Samaniego está en fucsia.</p>
+          <p class="mas">Cada municipio crece según sus primeros puestos documentados desde 1983, sumando todas las categorías. Samaniego está en fucsia.</p>
           <label for="municipio">Municipio</label>
           <select id="municipio">
             <optgroup label="Con podio">{conPodio.map((n) => <option selected={n === 'Samaniego'}>{n}</option>)}</optgroup>
             <optgroup label="Sin podio documentado">{sinPodio.map((n) => <option>{n}</option>)}</optgroup>
           </select>
           <div id="detalle-municipio" aria-live="polite"></div>
+          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
         </div>
       </section>
 
       <section id="palmares">
         <div class="panel">
           <h2 tabindex="-1">42 ediciones, dos silencios</h2>
-          <p>Un bombo por cada año. Los dos apagados son 1994 y 2023, cuando la violencia no dejó tocar.</p>
+          <p class="mas">Un bombo por cada año. Los dos apagados son 1994 y 2023, cuando la violencia no dejó tocar.</p>
           <div class="anio">
             <button type="button" id="anterior" aria-label="Año anterior">‹</button>
             <input type="range" id="anio" min="1983" max="2026" step="1" value="2026" aria-label="Año del concurso" />
@@ -151,23 +164,55 @@ const ultimo = EDICIONES.at(-1)!;
               </article>
             ))}
           </div>
+          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
         </div>
       </section>
 
       <section id="noche">
         <div class="panel">
           <h2 tabindex="-1">Hasta que amanezca</h2>
-          <p>Con la pólvora arranca la noche. Las bandas fiesteras se reparten por el pueblo y tocan sin parar; en 2025, la que aguantó hasta el amanecer recibió un reconocimiento especial.</p>
+          <p class="mas">Con la pólvora arranca la noche. Las bandas fiesteras se reparten por el pueblo y tocan sin parar; en 2025, la que aguantó hasta el amanecer recibió un reconocimiento especial.</p>
           <p>La próxima edición será la <strong>XLIII, en agosto de 2027</strong>. Las fechas exactas están por confirmar.</p>
           <p class="pista">Toca el cielo para lanzar pólvora.</p>
           <div class="acciones">
             <button class="principal" type="button" id="compartir">Compartir</button>
             <a href="#inicio" data-ir="inicio">Volver a empezar</a>
           </div>
+          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
           <p id="aviso" role="status"></p>
         </div>
       </section>
     </main>
+
+    <div id="guia">
+      <div class="venir">
+        <h2>Antes de venir</h2>
+        <dl>
+          <div><dt>Cuándo</dt><dd><b>Agosto de 2027</b> La edición XLIII aún no tiene fechas oficiales. Agosto es, además, el mes con menos lluvia: 33 mm en promedio, frente a 182 en octubre.</dd></div>
+          <div><dt>Clima</dt><dd><b>20 °C en promedio</b> Los días de agosto llegan a 27 °C y las madrugadas bajan a 14. Trae saco para la noche.</dd></div>
+          <div><dt>Dónde</dt><dd><b>A 117 km de Pasto</b> Hacia el occidente, en la cordillera, a 1.450 metros de altura. Consulta el estado de la vía antes de salir.</dd></div>
+          <div><dt>Quiénes</dt><dd><b>29.365 habitantes</b> Según la proyección del DANE para 2026. El pueblo se fundó el 5 de junio de 1837.</dd></div>
+        </dl>
+      </div>
+      <div class="gana">
+        <h2>Cinco maneras de ganar</h2>
+        <p>Quien gana su categoría recibe trofeo, premio en dinero y el aval para representar a Nariño en un concurso nacional. Así quedó 2026:</p>
+        <ul>
+          {CATEGORIAS.map((c) => (
+            <li>
+              <h3>{c.nombre}</h3>
+              <p><b>{c.banda}</b>{!c.banda.endsWith(c.municipio) && `, ${c.municipio}`}</p>
+              <p class="datos"><span>{c.puntos} puntos</span><span>{c.premio}</span><span>Va a {c.sigue}</span></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="cancion">
+        <h2>La canción que suena</h2>
+        <p>«La Guaneña» es un bambuco tradicional del sur, tan viejo que su autor se perdió en la tradición oral. Las tropas de Pasto la cantaban en las guerras de Independencia, y según el coronel Manuel Antonio López también sonó en la batalla de Ayacucho.</p>
+        <p>Aquí la toca la banda de esta página, nota por nota, en un arreglo hecho para el sitio.</p>
+      </div>
+    </div>
 
     <footer>
       <div>
@@ -183,7 +228,7 @@ const ultimo = EDICIONES.at(-1)!;
       <details>
         <summary>Fuentes y créditos</summary>
         <ul>{FUENTES.map((f) => <li><a href={f.url}>{f.titulo}</a>. {f.autor}.</li>)}</ul>
-        <p>El pueblo, los músicos y los instrumentos son modelos propios, una interpretación libre y no un plano de Samaniego. La música es una pieza original generada en tu navegador; no es una grabación de ninguna banda.</p>
+        <p>El pueblo, los músicos y los instrumentos son modelos propios, una interpretación libre y no un plano de Samaniego. La música es «La Guaneña», melodía tradicional de Nariño, en un arreglo propio que tu navegador genera en vivo; no es una grabación de ninguna banda.</p>
         <p>Límites municipales: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, con datos del DANE (CC BY 4.0), simplificados. Cabeceras: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>. <a href={REPO}>Código en GitHub</a>.</p>
       </details>
     </footer>
@@ -192,7 +237,6 @@ const ultimo = EDICIONES.at(-1)!;
       <div>
         <p>Página creada por</p>
         <h2 id="autor">danilokosam</h2>
-        <a href="https://github.com/danilokosam">Ver mi GitHub</a>
       </div>
       <button type="button" id="retrato" aria-label="Tomar una foto con danilokosam">
         <img src="/danilokosam.webp" alt="" width="500" height="500" loading="lazy" />
@@ -200,6 +244,25 @@ const ultimo = EDICIONES.at(-1)!;
     </aside>
 
     <script>
+      // Celular: menú de capítulos y paneles que se abren para leer más.
+      const aqui = document.getElementById('aqui')!;
+      const menu = (abierto: boolean) => {
+        document.documentElement.classList.toggle('menu', abierto);
+        aqui.setAttribute('aria-expanded', String(abierto));
+      };
+      aqui.addEventListener('click', () => menu(aqui.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('click', (e) => {
+        if (!(e.target as Element).closest('#aqui')) menu(false);
+      });
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && menu(false));
+      for (const b of document.querySelectorAll<HTMLButtonElement>('.abrir')) {
+        b.addEventListener('click', () => {
+          const abierto = b.closest('.panel')!.classList.toggle('abierto');
+          b.textContent = abierto ? 'Leer menos' : 'Leer más';
+          b.setAttribute('aria-expanded', String(abierto));
+        });
+      }
+
       const carga = document.getElementById('carga')!;
       const raiz = document.documentElement;
       import('../escena/principal')

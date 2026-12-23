@@ -14,9 +14,11 @@ Hecho con [Astro](https://astro.build) y [Three.js](https://threejs.org).
 ## Qué tiene
 
 - Ocho capítulos que se recorren con scroll: la cámara entra por la campana de un sousafón y sale en 1983.
-- Una banda de ocho secciones que se pueden encender y apagar. La música es original y se sintetiza en el navegador.
+- La banda toca «La Guaneña», tradicional de Nariño, en un arreglo propio que se sintetiza en el navegador. Sus ocho secciones se encienden y apagan.
 - Mapa 3D de los 64 municipios de Nariño, según sus primeros puestos documentados.
 - Un bombo por cada año, de 1983 a 2026, con resultados y fuente.
+- Guía para visitantes: clima, distancia, categorías y premios.
+- Pensado primero para el celular: navegación con el pulgar, carteles plegables y menos detalle donde no se nota.
 - Funciona en celular, con teclado, con movimiento reducido y, sin WebGL, como página de texto.
 
 ## Desarrollo
@@ -35,7 +37,7 @@ bun run deploy   # compila y publica en Cloudflare Workers (requiere `bunx wrang
 | `src/data/palmares.json` | Resultados por edición, con fuente y notas |
 | `src/data/narino.json` | Geometría simplificada de los municipios |
 | `src/data/contenido.ts` | Capítulos, instrumentos y fuentes |
-| `src/escena/` | Pueblo, músicos, 1983, mapa, bombos, cielo y cámara |
+| `src/escena/` | Pueblo, músicos, 1983, mapa, bombos, cielo, confeti y cámara |
 | `src/audio/banda.ts` | Partitura y síntesis de la banda |
 
 ## Ayuda a completar la memoria

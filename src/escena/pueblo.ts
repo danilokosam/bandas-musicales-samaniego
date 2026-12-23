@@ -292,6 +292,8 @@ export interface Pueblo {
   desfile: Gente;
   banda: Gente;
   danza: Gente;
+  /** Dibuja solo a quienes se alcanzan a ver desde el capítulo `p`. */
+  mostrar(p: number): void;
   /** Avanza desfile y danza; `t` en segundos, `pulso` en tiempos. */
   animar(t: number, dt: number, pulso: number, reducido: boolean): void;
 }
@@ -424,26 +426,36 @@ export function crearPueblo(ligero: boolean): Pueblo {
   pendon.position.set(TARIMA.x, 5.35, TARIMA.z - 4.3);
   grupo.add(pendon);
 
-  const valle = crearValle(4.7, 104, 760, ligero ? 110 : 190);
+  const valle = crearValle(4.7, 104, 760, ligero ? 84 : 190);
   grupo.add(valle);
 
   // --- Gente -----------------------------------------------------------------
-  const publico: Persona[] = [];
+  const enCalle: Persona[] = [];
+  const enPlaza: Persona[] = [];
+  let publico = enCalle;
   const colores = ['#e04a3f', '#f4efe2', '#3566c4', '#f0b429', '#2f8f6b', '#e58aa8', '#6f7f95', '#a3c25c'];
-  const cualquiera = () => (r() < 0.5 ? 'publico' : 'publica') as Tipo;
-  const suma = (x: number, z: number, giro: number) =>
-    publico.push({ tipo: cualquiera(), x, z, giro: giro + (r() - 0.5) * 0.7, color: colores[Math.floor(r() * 8)], escala: 0.78 + r() * 0.26, fase: r() * 6, y: 0.05 });
+  const cualquiera = (): Tipo => {
+    const k = r();
+    return k < 0.4 ? 'publica' : k < 0.74 ? 'publico' : k < 0.93 ? 'ruana' : 'bandera';
+  };
+  const lanas = ['#8a3b2c', '#5a4a3f', '#7d7f86', '#2f5a4a', '#a8763f'];
+  const suma = (x: number, z: number, giro: number) => {
+    const tipo = cualquiera();
+    publico.push({ tipo, x, z, giro: giro + (r() - 0.5) * 0.7, color: tipo === 'ruana' ? lanas[Math.floor(r() * 5)] : colores[Math.floor(r() * 8)], escala: 0.78 + r() * 0.26, fase: r() * 6, y: 0.05 });
+  };
   const paso = ligero ? 2.6 : 1.35;
   for (let z = -24; z < 92; z += paso) {
     if (r() < 0.8) suma(25.4 + r() * 0.9, z, Math.PI / 2);
     if (r() < 0.8) suma(36.2 + r() * 0.8, z + 0.5, -Math.PI / 2);
   }
-  for (let i = 0; i < (ligero ? 45 : 120); i++) {
+  publico = enPlaza;
+  for (let i = 0; i < (ligero ? 40 : 120); i++) {
     suma(TARIMA.x + (r() - 0.5) * 24, TARIMA.z + 9.5 + Math.pow(r(), 1.4) * 7, Math.PI);
   }
   for (let i = 0; i < 9; i++) suma(-19 + i * 3.4, 24.6 + r(), 0);
-  const gente = new Gente(publico, !ligero);
-  grupo.add(gente.grupo);
+  const calle = new Gente(enCalle, !ligero, 'bajo');
+  const plaza = new Gente(enPlaza, !ligero, 'bajo');
+  grupo.add(calle.grupo, plaza.grupo);
 
   // Desfile: bloques de banda por filas, cada uno con su uniforme.
   const filas: Tipo[][] = [
@@ -463,7 +475,7 @@ export function crearPueblo(ligero: boolean): Pueblo {
         marchantes.push({
           tipo,
           x: RUTA.x + (k - (fila.length - 1) / 2) * 1.75,
-          z: RUTA.desde - b * largoBloque - f * -2.3 - 14,
+          z: RUTA.desde - b * largoBloque - f * -2.3 - (ligero ? 35 : 14),
           y: 0.05,
           giro: Math.PI,
           color: UNIFORMES[b % UNIFORMES.length],
@@ -474,7 +486,7 @@ export function crearPueblo(ligero: boolean): Pueblo {
       }),
     );
   }
-  const desfile = new Gente(marchantes, !ligero);
+  const desfile = new Gente(marchantes, !ligero, ligero ? 'medio' : 'alto');
   grupo.add(desfile.grupo);
 
   // Banda en tarima.
@@ -488,15 +500,16 @@ export function crearPueblo(ligero: boolean): Pueblo {
   fila(['saxofon', 'saxofon', 'saxofon', 'trombon', 'trombon', 'trombon'], 0.15, 1.63, 10.6);
   fila(['trompeta', 'trompeta', 'trompeta', 'trompeta', 'platillos', 'redoblante'], -1.6, 2.08, 10.8);
   fila(['sousafon', 'sousafon', 'sousafon', 'bombo'], -3.35, 2.53, 9.4);
-  const banda = new Gente(enTarima);
+  const banda = new Gente(enTarima, !ligero, ligero ? 'medio' : 'alto');
   grupo.add(banda.grupo);
 
   // Danza en el centro de la plaza: dos ruedas que giran en sentidos opuestos.
   const danzantes: Persona[] = [];
   const parejas = ligero ? 7 : 10;
-  for (let i = 0; i < parejas * 2; i++) danzantes.push({ tipo: i % 2 ? 'bailarin' : 'bailarina', x: 0, z: 0, y: 0.05, color: '#fbfaf4', anda: 0.55, fase: i });
-  for (let i = 0; i < 6; i++) danzantes.push({ tipo: 'bailarina', x: 0, z: 0, y: 0.05, color: '#fbfaf4', anda: 0.5, fase: i });
-  const danza = new Gente(danzantes);
+  const TRAJES = ['#1f3fae', '#d21f5b', '#0f8a56', '#e2571e', '#6a2fa0'];
+  for (let i = 0; i < parejas * 2; i++) danzantes.push({ tipo: i % 2 ? 'bailarin' : 'bailarina', x: 0, z: 0, y: 0.05, color: TRAJES[Math.floor(i / 2) % 5], anda: 0.55, fase: i });
+  for (let i = 0; i < 6; i++) danzantes.push({ tipo: 'bailarina', x: 0, z: 0, y: 0.05, color: TRAJES[(i + 2) % 5], anda: 0.5, fase: i });
+  const danza = new Gente(danzantes, !ligero, ligero ? 'medio' : 'alto');
   grupo.add(danza.grupo);
 
   return {
@@ -504,8 +517,14 @@ export function crearPueblo(ligero: boolean): Pueblo {
     desfile,
     banda,
     danza,
+    mostrar(p) {
+      const enLaCalle = Math.abs(p - 2) < 0.8;
+      calle.grupo.visible = desfile.grupo.visible = enLaCalle;
+      plaza.grupo.visible = banda.grupo.visible = Math.abs(p - 2) > 0.2;
+      danza.grupo.visible = Math.abs(p - 4) < 0.85;
+    },
     animar(_t, dt, pulso, reducido) {
-      if (!reducido) {
+      if (!reducido && desfile.grupo.visible) {
         const total = bloques * largoBloque + 21;
         for (const p of marchantes) {
           p.z -= dt * 1.15;
@@ -513,6 +532,7 @@ export function crearPueblo(ligero: boolean): Pueblo {
         }
         desfile.actualizar();
       }
+      if (!danza.grupo.visible) return;
       const n = parejas * 2;
       const g = pulso * 0.13;
       danzantes.forEach((p, i) => {
