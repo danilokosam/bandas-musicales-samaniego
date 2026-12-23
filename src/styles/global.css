@@ -144,6 +144,18 @@ footer summary { padding: 0.6rem 0; font-weight: 700; color: var(--sol); cursor:
 footer details ul { padding-left: 1.2rem; display: grid; gap: 0.35rem; margin-bottom: 1rem; }
 footer details p + p { margin-top: 0.7rem; }
 
+/* Quién hizo la página. */
+.autor { position: relative; z-index: 6; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1rem clamp(1rem, 4vw, 4rem); padding-inline: var(--borde); background: var(--sol); color: var(--tinta); overflow: hidden; }
+.autor > div { display: grid; justify-items: start; gap: 0.6rem; }
+.autor p { font-size: 1.25rem; font-weight: 600; }
+.autor h2 { font-size: clamp(2.6rem, 6.6vw, 6.4rem); font-weight: 900; font-stretch: 78%; line-height: 1; }
+.autor a { padding: 0.6rem 0; color: var(--tinta); font-weight: 700; }
+.autor :focus-visible { outline-color: var(--tinta); outline-offset: -4px; }
+#retrato { position: relative; height: clamp(24rem, 44vw, 38rem); padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; }
+#retrato img { position: absolute; bottom: -9%; left: 50%; translate: -48% 0; height: 104%; width: auto; }
+#retrato canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#retrato.vivo img { display: none; }
+
 /* Solo se ve el panel del capítulo actual. */
 .panel { transition: opacity 0.25s; }
 .lista section:not(.activo) .panel { opacity: 0; }
@@ -168,6 +180,8 @@ footer details p + p { margin-top: 0.7rem; }
   nav [aria-current]::after { scale: none; opacity: 1; }
   nav span { display: none; }
   header { padding: 1rem 0.75rem; }
+  .autor { grid-template-columns: 1fr; padding-top: 3rem; }
+  .autor h2 { font-size: clamp(2.6rem, 14vw, 5rem); }
 }
 
 /* Sin WebGL, el contenido se lee igual, en una sola columna. */

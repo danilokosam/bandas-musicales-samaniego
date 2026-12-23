@@ -188,6 +188,17 @@ const ultimo = EDICIONES.at(-1)!;
       </details>
     </footer>
 
+    <aside class="autor" aria-labelledby="autor">
+      <div>
+        <p>Página creada por</p>
+        <h2 id="autor">danilokosam</h2>
+        <a href="https://github.com/danilokosam">Ver mi GitHub</a>
+      </div>
+      <button type="button" id="retrato" aria-label="Tomar una foto con danilokosam">
+        <img src="/danilokosam.webp" alt="" width="500" height="500" loading="lazy" />
+      </button>
+    </aside>
+
     <script>
       const carga = document.getElementById('carga')!;
       const raiz = document.documentElement;
@@ -198,6 +209,18 @@ const ultimo = EDICIONES.at(-1)!;
           raiz.classList.add('sin-3d');
         })
         .finally(() => carga.remove());
+
+      // El retrato animado se prepara cuando ya casi se ve.
+      const retrato = document.getElementById('retrato')!;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const vigia = new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting) return;
+          vigia.disconnect();
+          // Si no hay WebGL queda la ilustración quieta.
+          import('../escena/autor').then(({ animarAutor }) => animarAutor(retrato)).catch(() => {});
+        }, { rootMargin: '600px' });
+        vigia.observe(retrato);
+      }
 
       const aviso = document.getElementById('aviso')!;
       document.getElementById('compartir')!.addEventListener('click', async () => {
