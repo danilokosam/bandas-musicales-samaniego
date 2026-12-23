@@ -2,7 +2,7 @@
 import '@fontsource-variable/anybody/standard.css';
 import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import '../styles/global.css';
-import { CAPITULOS, CATEGORIAS, FUENTES, INSTRUMENTOS, REPO } from '../data/contenido';
+import { CAPITULOS, CATEGORIAS, CONTACTO, FUENTES, INSTRUMENTOS, REPO } from '../data/contenido';
 import { EDICIONES, HISTORIAL, MUNICIPIOS } from '../data/tipos';
 
 const titulo = 'Samaniego suena | Concurso Departamental de Bandas Musicales';
@@ -159,7 +159,7 @@ const ultimo = EDICIONES.at(-1)!;
                     </ol>
                   </div>
                 ))}
-                {e.estado === 'sin-datos' && e.anio !== 2020 && <p>Nos faltan los ganadores de este año. <a href={`${REPO}/issues/new?title=${encodeURIComponent(`Ganadores ${e.anio}`)}`}>¿Los tienes?</a></p>}
+                {e.estado === 'sin-datos' && e.anio !== 2020 && <p>Nos faltan los ganadores de este año. <a href={CONTACTO}>¿Los tienes? Escríbeme</a></p>}
                 {e.nota && <p>{e.nota}</p>}
               </article>
             ))}
@@ -222,7 +222,7 @@ const ultimo = EDICIONES.at(-1)!;
       </div>
       <div>
         <h2>Ayuda a completar la memoria</h2>
-        <p>Los resultados de {faltan.slice(0, -1).join(', ')} y {faltan.at(-1)} están incompletos o no aparecen en las fuentes consultadas. Si tienes un afiche, un programa o un acta, <a href={`${REPO}/issues`}>escríbenos en GitHub</a>.</p>
+        <p>Los resultados de {faltan.slice(0, -1).join(', ')} y {faltan.at(-1)} están incompletos o no aparecen en las fuentes consultadas. Si tienes un afiche, un programa o un acta, <a href={CONTACTO}>escríbeme por Facebook</a>.</p>
         <p>Este es un proyecto ciudadano e independiente. No es un sitio oficial de la Alcaldía de Samaniego ni de la organización del concurso.</p>
       </div>
       <details>
@@ -267,9 +267,15 @@ const ultimo = EDICIONES.at(-1)!;
       const raiz = document.documentElement;
       import('../escena/principal')
         .then(({ iniciar }) => iniciar(document.getElementById('escena') as HTMLCanvasElement))
+        .then(() => sessionStorage.removeItem('reintento'))
         .catch((e) => {
           console.error(e);
           raiz.classList.add('sin-3d');
+          // Si falló la descarga (no el equipo), se intenta una sola vez más.
+          if (/import|fetch|module/i.test(String(e)) && !sessionStorage.getItem('reintento')) {
+            sessionStorage.setItem('reintento', '1');
+            setTimeout(() => location.reload(), 2500);
+          }
         })
         .finally(() => carga.remove());
 
