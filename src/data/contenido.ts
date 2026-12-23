@@ -1,7 +1,5 @@
 import type { Seccion } from '../audio/banda';
 
-export const REPO = 'https://github.com/danilokosam/bandas-musicales-samaniego';
-
 /** A dónde escribir para aportar datos. */
 export const CONTACTO = 'https://www.facebook.com/share/1QkcJGUkYH/';
 

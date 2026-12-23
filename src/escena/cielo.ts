@@ -31,13 +31,13 @@ export function crearCielo(escena: THREE.Scene, ligero: boolean) {
       side: THREE.BackSide,
       depthWrite: false,
       fog: false,
-      vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+      vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); gl_Position.z = gl_Position.w * 0.999999; }`,
       fragmentShader: `
         varying vec3 vD; uniform vec3 cenit, horizonte, sol, dir; uniform float noche, tiempo;
         float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
         float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
           return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
-        float fb(vec2 p){ float r=0., a=.5; for(int i=0;i<5;i++){ r+=a*n(p); p=p*2.03+7.; a*=.5; } return r; }
+        float fb(vec2 p){ float r=0., a=.5; for(int i=0;i<${ligero ? 3 : 5};i++){ r+=a*n(p); p=p*2.03+7.; a*=.5; } return r; }
         void main(){
           vec3 d = normalize(vD);
           float y = max(d.y, 0.0);
@@ -58,7 +58,8 @@ export function crearCielo(escena: THREE.Scene, ligero: boolean) {
         }`,
     }),
   );
-  domo.renderOrder = -10;
+  // De último entre lo opaco: solo se calculan las nubes que de verdad se ven.
+  domo.renderOrder = 10;
   domo.frustumCulled = false;
   escena.add(domo);
 

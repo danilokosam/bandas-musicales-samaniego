@@ -141,8 +141,8 @@ function cabeza({ sombrero = 'nada', pelo = 'corto', sopla = false, bigote = fal
     const ala = [[0.15, 0], [0.24, -0.012], [0.3, 0.004], [0.322, 0.026], [0.318, 0.036], [0.24, 0.006], [0.15, 0.016]];
     const copa = [[0.172, 0], [0.166, 0.07], [0.15, 0.128], [0.112, 0.15], [0.05, 0.126], [0.001, 0.12]];
     p.push(
-      pieza(lat(ala, fino ? 40 : 20), '#fbf3da', [0, 1.722, -0.012], [-0.05, 0, 0]),
-      pieza(lat(copa, fino ? 32 : 16), '#fbf3da', [0, 1.726, -0.012], [-0.05, 0, 0]),
+      pieza(lat(ala, fino ? 40 : 20), '#fbf3da', [0, 1.722, -0.012], [-0.05, 0, 0], { doble: true }),
+      pieza(lat(copa, fino ? 32 : 16), '#fbf3da', [0, 1.726, -0.012], [-0.05, 0, 0], { doble: true }),
       pieza(cil(0.171, 0.175, 0.034, 16), '#1a1a22', [0, 1.752, -0.013], [-0.05, 0, 0]),
     );
   } else if (sombrero === 'kepis') {
@@ -372,7 +372,7 @@ const constructores: Record<Tipo, () => THREE.BufferGeometry[]> = {
     ...brazo(1, [0.36, 1.12, 0.2], [0.13, 1.26, 0.42], { parte: 8, gala: true }),
     ...brazo(-1, [-0.36, 1.12, 0.2], [-0.13, 1.26, 0.42], { parte: 8, gala: true }),
     ...[1, -1].map((s) =>
-      pieza(new THREE.LatheGeometry([new THREE.Vector2(0.001, 0.05), new THREE.Vector2(0.05, 0.03), new THREE.Vector2(0.06, 0.012), new THREE.Vector2(0.21, 0)], 24), ORO, [0.08 * s, 1.28, 0.46], [0, 0, (-Math.PI / 2) * s + 0.12 * s], { ...METAL, parte: 8 })),
+      pieza(new THREE.LatheGeometry([new THREE.Vector2(0.001, 0.05), new THREE.Vector2(0.05, 0.03), new THREE.Vector2(0.06, 0.012), new THREE.Vector2(0.21, 0)], 24), ORO, [0.08 * s, 1.28, 0.46], [0, 0, (-Math.PI / 2) * s + 0.12 * s], { ...METAL, parte: 8, doble: true })),
   ],
   director: () => [
     ...cuerpo({ gala: true, pantalon: '#17161c' }),
@@ -404,8 +404,8 @@ const constructores: Record<Tipo, () => THREE.BufferGeometry[]> = {
     ...brazo(1, [0.36, 1.36, 0.1], [0.3, 1.66, 0.2]),
     ...brazo(-1, [-0.3, 1.16, 0.2], [0.22, 1.3, 0.24]),
     pieza(cil(0.014, 0.014, 1.75, 6), '#e6c48c', [0.3, 2.05, 0.21]),
-    pieza(new THREE.PlaneGeometry(0.95, 0.32, 12, 2), '#ffd02e', [0.785, 2.72, 0.21], [0, 0, 0], { parte: 10 }),
-    pieza(new THREE.PlaneGeometry(0.95, 0.32, 12, 2), '#17964f', [0.785, 2.4, 0.21], [0, 0, 0], { parte: 10 }),
+    pieza(new THREE.PlaneGeometry(0.95, 0.32, 12, 2), '#ffd02e', [0.785, 2.72, 0.21], [0, 0, 0], { parte: 10, doble: true }),
+    pieza(new THREE.PlaneGeometry(0.95, 0.32, 12, 2), '#17964f', [0.785, 2.4, 0.21], [0, 0, 0], { parte: 10, doble: true }),
   ],
   bailarina: () => [
     ...cuerpo({ pelo: 'trenza', falda: 'baile', blusa: true }),
@@ -474,7 +474,7 @@ export interface Persona {
 }
 
 const PIELES = ['#c98d62', '#b67a50', '#d9a47a', '#a56a43', '#c58860', '#8f5a3a'];
-let materialGente: THREE.MeshStandardMaterial | undefined;
+let materialGente: THREE.Material | undefined;
 
 /** Grupo de personas dibujado con una malla instanciada por tipo. */
 export class Gente {

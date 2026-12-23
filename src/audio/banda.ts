@@ -1,6 +1,10 @@
 /**
  * La banda del sitio toca «La Guaneña», bambuco tradicional de Nariño, en un arreglo
- * propio sintetizado en vivo con Web Audio. No usa grabaciones de ninguna agrupación.
+ * propio sintetizado con Web Audio. No usa grabaciones de ninguna agrupación.
+ *
+ * Cada sección se sintetiza una sola vez, fuera de línea, y queda como una pista en
+ * memoria que se repite. Al sonar no hay que crear notas ni cumplir plazos: aunque la
+ * página se atrase o el equipo se caliente, la música no se corta.
  */
 export type Seccion =
   | 'clarinete'
@@ -122,6 +126,15 @@ function partitura(): Evento[] {
 
 const PARTITURA = partitura();
 const TOTAL = COMPASES * 6;
+const DURACION = TOTAL * CORCHEA;
+const FRASE = 24 * CORCHEA;
+/** Margen antes de la frase y resonancia que se deja después. */
+const ANTES = 0.02;
+const COLA = 2.4;
+/** Primero lo que arranca la canción: si se enciende muy pronto, los demás se van sumando. */
+const ORDEN: Seccion[] = ['bombo', 'redoblante', 'sousafon', 'trombon', 'platillos', 'clarinete', 'trompeta', 'saxofon'];
+/** Sin agudos que perder, van a media resolución y ocupan la mitad. */
+const GRAVES = new Set<Seccion>(['bombo', 'sousafon', 'trombon']);
 
 interface Timbre {
   parciales: number[];
@@ -138,6 +151,21 @@ const TIMBRES: Record<'clarinete' | 'saxofon' | 'trompeta' | 'trombon' | 'sousaf
   sousafon: { parciales: [1, 0.8, 0.45, 0.24, 0.13, 0.07, 0.03], ataque: 0.02, brillo: 6, vol: 0.42, vibrato: 0 },
 };
 
+/** Ruido y resonancia de plaza abierta, compartidos por todas las síntesis. */
+function crearRuido(ctx: BaseAudioContext) {
+  const b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return b;
+}
+function crearPlaza(ctx: BaseAudioContext) {
+  const largo = Math.floor(ctx.sampleRate * 1.5);
+  const b = ctx.createBuffer(1, largo, ctx.sampleRate);
+  const d = b.getChannelData(0);
+  for (let i = 0; i < largo; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / largo) ** 3.4;
+  return b;
+}
+
 export class Banda {
   sonando = false;
   readonly activas = new Set<Seccion>(SECCIONES);
@@ -146,16 +174,18 @@ export class Banda {
 
   private ctx?: AudioContext;
   private maestro!: GainNode;
-  private sala!: GainNode;
   private canales = new Map<Seccion, GainNode>();
-  private ondas = new Map<string, PeriodicWave>();
-  private ruido!: AudioBuffer;
+  private pistas = new Map<Seccion, AudioBuffer>();
+  private estallido?: AudioBuffer;
+  private fuentes: AudioBufferSourceNode[] = [];
+  private carga?: Promise<void>;
+  private primera!: Promise<void>;
+  /** Ondas y ruido de cada contexto. */
+  private recursos = new WeakMap<BaseAudioContext, { ondas: Map<string, PeriodicWave>; ruido: AudioBuffer }>();
   private inicio = 0;
   private indice = 0;
   private vuelta = 0;
-  private reloj = 0;
   private pulsoLibre = 0;
-  private cola: { t: number; s: Seccion; f: number }[] = [];
   /** El mismo en todos los capítulos. */
   private readonly volumen = 0.95;
 
@@ -170,44 +200,108 @@ export class Banda {
     this.maestro.gain.value = 0;
     this.maestro.connect(comp);
 
-    // Reverberación de plaza abierta: impulso corto generado.
-    const largo = Math.floor(ctx.sampleRate * 1.5);
-    const imp = ctx.createBuffer(2, largo, ctx.sampleRate);
-    for (let c = 0; c < 2; c++) {
-      const d = imp.getChannelData(c);
-      for (let i = 0; i < largo; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / largo) ** 3.4;
-    }
-    const conv = ctx.createConvolver();
-    conv.buffer = imp;
-    this.sala = ctx.createGain();
-    this.sala.gain.value = 0.2;
-    this.sala.connect(conv).connect(this.maestro);
-
     const pan: Record<Seccion, number> = { clarinete: -0.35, saxofon: -0.55, trompeta: 0.3, trombon: 0.55, sousafon: 0.05, redoblante: 0.2, bombo: 0, platillos: -0.15 };
     for (const s of SECCIONES) {
       const g = ctx.createGain();
       g.gain.value = this.activas.has(s) ? 1 : 0;
       const p = ctx.createStereoPanner();
       p.pan.value = pan[s];
-      g.connect(p);
-      p.connect(this.maestro);
-      p.connect(this.sala);
+      g.connect(p).connect(this.maestro);
       this.canales.set(s, g);
     }
-    for (const [k, t] of Object.entries(TIMBRES)) {
-      const im = new Float32Array(t.parciales.length + 1);
-      t.parciales.forEach((v, i) => (im[i + 1] = v));
-      this.ondas.set(k, ctx.createPeriodicWave(new Float32Array(im.length), im));
+
+    // Al salir de la página la banda hace pausa, y sigue donde iba al volver.
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) void ctx.suspend();
+      else this.revivir();
+    });
+    // Una llamada u otra aplicación puede quitarnos el sonido: se recupera sola o al tocar.
+    ctx.addEventListener('statechange', () => this.revivir());
+    addEventListener('pointerdown', () => this.revivir(), { passive: true });
+  }
+
+  private revivir() {
+    if (this.sonando && !document.hidden && this.ctx && this.ctx.state !== 'running') void this.ctx.resume().catch(() => {});
+  }
+
+  /** Sintetiza las pistas sin ocupar el hilo de la página. Se puede llamar antes de encender. */
+  precargar() {
+    this.carga ??= (async () => {
+      if (!this.ctx) this.preparar();
+      const tasa = Math.min(48000, this.ctx!.sampleRate);
+      let lista = () => {};
+      this.primera = new Promise((r) => (lista = r));
+      for (const s of ORDEN) {
+        this.pistas.set(s, await this.grabar(s, GRAVES.has(s) ? tasa / 2 : tasa));
+        lista();
+        if (this.sonando) this.arrancar(s);
+      }
+      const off = new OfflineAudioContext(1, Math.ceil(2.2 * tasa), tasa);
+      this.soplo(off, 0, 0.9, 420, 'lowpass', 0.5, off.destination);
+      for (let i = 0; i < 9; i++) this.soplo(off, 0.25 + Math.random() * 0.8, 0.03, 3000, 'highpass', 0.05, off.destination);
+      this.estallido = await off.startRendering();
+    })();
+    return this.carga;
+  }
+
+  /** Graba una sección completa. Las frases iguales se sintetizan una vez y se copian. */
+  private async grabar(s: Seccion, tasa: number) {
+    const largo = Math.round(DURACION * tasa);
+    const pista = new AudioBuffer({ length: largo, sampleRate: tasa, numberOfChannels: 1 });
+    const mezcla = pista.getChannelData(0);
+    const hechas = new Map<string, Float32Array>();
+    for (let f = 0; f < FORMA.length; f++) {
+      const notas = PARTITURA.filter((e) => e.s === s && Math.floor(e.corchea / 24) === f).map((e) => ({ ...e, corchea: e.corchea - f * 24 }));
+      if (!notas.length) continue;
+      const clave = JSON.stringify(notas);
+      let onda = hechas.get(clave);
+      if (!onda) {
+        const off = new OfflineAudioContext(1, Math.ceil((ANTES + FRASE + COLA) * tasa), tasa);
+        const bus = off.createGain();
+        const plaza = off.createConvolver();
+        plaza.buffer = crearPlaza(off);
+        const sala = off.createGain();
+        sala.gain.value = 0.2;
+        bus.connect(off.destination);
+        bus.connect(sala).connect(plaza).connect(off.destination);
+        for (const e of notas) this.tocar(off, s, ANTES + e.corchea * CORCHEA, e.dura * CORCHEA, e.fuerza, bus, e.nota, e.trans);
+        onda = (await off.startRendering()).getChannelData(0);
+        hechas.set(clave, onda);
+      }
+      // La resonancia de la última frase cae sobre la primera: el bucle no tiene costura.
+      let k = Math.round((f * FRASE - ANTES) * tasa);
+      if (k < 0) k += largo;
+      for (let i = 0; i < onda.length; i++) {
+        mezcla[k] += onda[i];
+        if (++k === largo) k = 0;
+      }
     }
-    this.ruido = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-    const d = this.ruido.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return pista;
+  }
+
+  /** Pone a sonar una pista en el punto exacto de la canción. */
+  private arrancar(s: Seccion) {
+    const ctx = this.ctx!;
+    const pista = this.pistas.get(s);
+    if (!pista) return;
+    const t = Math.max(this.inicio, ctx.currentTime + 0.06);
+    const n = ctx.createBufferSource();
+    n.buffer = pista;
+    n.loop = true;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(1, t + (t > this.inicio ? 0.25 : 0.004));
+    n.connect(g).connect(this.canales.get(s)!);
+    n.start(t, (t - this.inicio) % pista.duration);
+    this.fuentes.push(n);
   }
 
   async encender() {
-    if (!this.ctx) this.preparar();
+    void this.precargar();
     const ctx = this.ctx!;
     await ctx.resume();
+    // Si se enciende apenas abre la página, la canción espera al bombo y arranca del principio.
+    await this.primera;
     if (this.sonando) return;
     this.sonando = true;
     this.inicio = ctx.currentTime + 0.12;
@@ -216,18 +310,22 @@ export class Banda {
     this.pulsoLibre = Math.ceil(this.pulsoLibre / 2) * 2;
     this.maestro.gain.cancelScheduledValues(ctx.currentTime);
     this.maestro.gain.setTargetAtTime(this.volumen, ctx.currentTime, 0.05);
-    this.reloj = window.setInterval(() => this.programar(), 60);
-    this.programar();
+    this.callar(0);
+    for (const s of ORDEN) this.arrancar(s);
+  }
+
+  private callar(en: number) {
+    for (const n of this.fuentes) n.stop(this.ctx!.currentTime + en);
+    this.fuentes = [];
   }
 
   apagar() {
     if (!this.sonando || !this.ctx) return;
     this.pulsoLibre = this.pulso(0);
     this.sonando = false;
-    clearInterval(this.reloj);
-    this.cola = [];
     this.maestro.gain.cancelScheduledValues(this.ctx.currentTime);
-    this.maestro.gain.setTargetAtTime(0, this.ctx.currentTime, 0.12);
+    this.maestro.gain.setTargetAtTime(0, this.ctx.currentTime, 0.1);
+    this.callar(0.6);
   }
 
   /** Posición musical en tiempos; sin sonido avanza sola al mismo tempo. */
@@ -244,28 +342,15 @@ export class Banda {
     if (g && this.ctx) g.gain.setTargetAtTime(activa ? 1 : 0, this.ctx.currentTime, 0.03);
   }
 
-  /** Despacha los avisos visuales que ya sonaron. */
+  /** Avisa a la escena de las notas que acaban de sonar. */
   avisar() {
-    if (!this.ctx) return;
-    const t = this.ctx.currentTime;
-    while (this.cola.length && this.cola[0].t <= t) {
-      const e = this.cola.shift()!;
-      if (this.activas.has(e.s)) this.alAtacar(e.s, e.f);
-    }
-  }
-
-  private programar() {
-    const ctx = this.ctx!;
-    // Con la pestaña en segundo plano el temporizador se espacia: miramos más lejos.
-    const hasta = ctx.currentTime + (document.hidden ? 1.6 : 0.35);
+    if (!this.ctx || !this.sonando) return;
+    const ahora = this.ctx.currentTime;
     for (;;) {
       const e = PARTITURA[this.indice];
       const t = this.inicio + (this.vuelta * TOTAL + e.corchea) * CORCHEA;
-      if (t > hasta) break;
-      if (t > ctx.currentTime - 0.05) {
-        this.tocar(e.s, t, e.dura * CORCHEA, e.fuerza, e.nota, e.trans);
-        this.cola.push({ t, s: e.s, f: e.fuerza });
-      }
+      if (t > ahora) return;
+      if (ahora - t < 0.25 && this.activas.has(e.s)) this.alAtacar(e.s, e.fuerza);
       if (++this.indice >= PARTITURA.length) {
         this.indice = 0;
         this.vuelta++;
@@ -273,9 +358,25 @@ export class Banda {
     }
   }
 
-  private tocar(s: Seccion, t: number, dura: number, f: number, nota?: string, trans = 0, destino?: AudioNode) {
-    const ctx = this.ctx!;
-    const sal = destino ?? this.canales.get(s)!;
+  private recurso(ctx: BaseAudioContext) {
+    let r = this.recursos.get(ctx);
+    if (!r) this.recursos.set(ctx, (r = { ondas: new Map(), ruido: crearRuido(ctx) }));
+    return r;
+  }
+
+  private ondaDe(ctx: BaseAudioContext, s: keyof typeof TIMBRES) {
+    const { ondas } = this.recurso(ctx);
+    let o = ondas.get(s);
+    if (!o) {
+      const { parciales } = TIMBRES[s];
+      const im = new Float32Array(parciales.length + 1);
+      parciales.forEach((v, i) => (im[i + 1] = v));
+      ondas.set(s, (o = ctx.createPeriodicWave(new Float32Array(im.length), im)));
+    }
+    return o;
+  }
+
+  private tocar(ctx: BaseAudioContext, s: Seccion, t: number, dura: number, f: number, sal: AudioNode, nota?: string, trans = 0) {
     const en = Math.max(ctx.currentTime, t + (Math.random() - 0.5) * 0.008);
     if (s === 'bombo') {
       const o = ctx.createOscillator();
@@ -287,11 +388,11 @@ export class Banda {
       o.connect(g).connect(sal);
       o.start(en);
       o.stop(en + 0.36);
-      this.soplo(en, 0.03, 900, 'lowpass', 0.3 * f, sal);
+      this.soplo(ctx, en, 0.03, 900, 'lowpass', 0.3 * f, sal);
       return;
     }
     if (s === 'redoblante') {
-      this.soplo(en, 0.075 + f * 0.05, 2100, 'highpass', 0.24 * f * f, sal);
+      this.soplo(ctx, en, 0.075 + f * 0.05, 2100, 'highpass', 0.24 * f * f, sal);
       const o = ctx.createOscillator();
       const g = ctx.createGain();
       o.type = 'triangle';
@@ -304,7 +405,7 @@ export class Banda {
       return;
     }
     if (s === 'platillos') {
-      this.soplo(en, dura > 1 ? 1.3 : 0.13, 6200, 'highpass', 0.17 * f, sal);
+      this.soplo(ctx, en, dura > 1 ? 1.3 : 0.13, 6200, 'highpass', 0.17 * f, sal);
       return;
     }
     const T = TIMBRES[s];
@@ -327,7 +428,7 @@ export class Banda {
     // Dos ejecutantes ligeramente desafinados: suena a fila, no a teclado.
     for (const d of s === 'sousafon' ? [0] : [-6, 7]) {
       const o = ctx.createOscillator();
-      o.setPeriodicWave(this.ondas.get(s)!);
+      o.setPeriodicWave(this.ondaDe(ctx, s));
       o.frequency.setValueAtTime(fr * 0.985, en);
       o.frequency.exponentialRampToValueAtTime(fr, en + 0.035);
       o.detune.value = d;
@@ -347,10 +448,9 @@ export class Banda {
     }
   }
 
-  private soplo(t: number, dura: number, frec: number, tipo: BiquadFilterType, vol: number, sal: AudioNode) {
-    const ctx = this.ctx!;
+  private soplo(ctx: BaseAudioContext, t: number, dura: number, frec: number, tipo: BiquadFilterType, vol: number, sal: AudioNode) {
     const n = ctx.createBufferSource();
-    n.buffer = this.ruido;
+    n.buffer = this.recurso(ctx).ruido;
     n.loop = true;
     const f = ctx.createBiquadFilter();
     f.type = tipo;
@@ -373,30 +473,33 @@ export class Banda {
   /** Un toque corto del instrumento, para cuando se pulsa a un músico. */
   async muestra(s: Seccion) {
     const t = await this.listo();
-    const sal = this.maestro;
-    if (s === 'redoblante') [0, 1, 2, 2.5, 3].forEach((c, i) => this.tocar(s, t + c * CORCHEA, 0.1, i === 4 ? 1.2 : 0.8, undefined, 0, sal));
-    else if (s === 'bombo') [0, 2, 3].forEach((c) => this.tocar(s, t + c * CORCHEA, 0.1, 1, undefined, 0, sal));
-    else if (s === 'platillos') this.tocar(s, t, 2, 1.2, undefined, 0, sal);
+    const toca = (en: number, dura: number, f: number, nota?: string) => this.tocar(this.ctx!, s, en, dura, f, this.maestro, nota);
+    if (s === 'redoblante') [0, 1, 2, 2.5, 3].forEach((c, i) => toca(t + c * CORCHEA, 0.1, i === 4 ? 1.2 : 0.8));
+    else if (s === 'bombo') [0, 2, 3].forEach((c) => toca(t + c * CORCHEA, 0.1, 1));
+    else if (s === 'platillos') toca(t, 2, 1.2);
     else {
       const base: Record<string, string[]> = {
         clarinete: ['A4', 'C5', 'E5', 'A5'], saxofon: ['A3', 'C4', 'E4', 'A4'], trompeta: ['A4', 'A4', 'C5', 'E5'],
         trombon: ['A2', 'E3', 'A3', 'C4'], sousafon: ['A2', 'E2', 'G2', 'A2'],
       };
-      base[s].forEach((n, i) => this.tocar(s, t + i * CORCHEA * 1.1, i === 3 ? 0.55 : CORCHEA, 1.1, n, 0, sal));
+      base[s].forEach((n, i) => toca(t + i * CORCHEA * 1.1, i === 3 ? 0.55 : CORCHEA, 1.1, n));
     }
   }
 
   /** Golpe de bombo afinado; se usa al recorrer el palmarés. */
   async golpe(suave = false) {
     if (suave && !this.ctx) return;
-    this.tocar('bombo', await this.listo(), 0.1, suave ? 0.5 : 1, undefined, 0, this.maestro);
+    const t = await this.listo();
+    this.tocar(this.ctx!, 'bombo', t, 0.1, suave ? 0.5 : 1, this.maestro);
   }
 
   /** Estallido de pólvora, solo si el sonido ya está encendido. */
   polvora() {
-    if (!this.ctx || !this.sonando) return;
-    const t = this.ctx.currentTime + 1.1;
-    this.soplo(t, 0.9, 420, 'lowpass', 0.5, this.maestro);
-    for (let i = 0; i < 9; i++) this.soplo(t + 0.25 + Math.random() * 0.8, 0.03, 3000, 'highpass', 0.05, this.maestro);
+    if (!this.ctx || !this.sonando || !this.estallido) return;
+    const n = this.ctx.createBufferSource();
+    n.buffer = this.estallido;
+    n.playbackRate.value = 0.85 + Math.random() * 0.35;
+    n.connect(this.maestro);
+    n.start(this.ctx.currentTime + 1.1);
   }
 }

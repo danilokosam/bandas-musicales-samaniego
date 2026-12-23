@@ -55,4 +55,4 @@ La lista completa está al pie del sitio. La principal para 1983–2011 es
 - Cabeceras: © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
 - Los modelos 3D son interpretaciones propias. El sitio no usa fotografías ni grabaciones de terceros.
 
-Creado por [danilokosam](https://github.com/danilokosam). Proyecto ciudadano e independiente. No es un sitio oficial de la Alcaldía de Samaniego ni de la organización del concurso.
+Creado por danilokosam. Proyecto ciudadano e independiente. No es un sitio oficial de la Alcaldía de Samaniego ni de la organización del concurso.

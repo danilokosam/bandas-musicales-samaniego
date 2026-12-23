@@ -3,6 +3,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /** Datos que cada vértice lleva al material común (ver `crearMaterial`). */
 export interface Acabado {
+  /** Pieza sin grosor que se ve por delante y por detrás. */
+  doble?: boolean;
   /** 0 = mate, 1 = metal pulido. */
   brillo?: number;
   /** 0 = color propio, 1 = color del uniforme, 2 = color de la piel. */
@@ -19,6 +21,26 @@ export interface Acabado {
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 const _c = new THREE.Color();
+
+/** Lo decide `principal.ts` antes de construir la escena. */
+export const ajustes = { ligero: false };
+
+/** Agrega el reverso de una lámina, con sus propias normales. */
+function conReverso(g: THREE.BufferGeometry) {
+  const n = g.attributes.position.count;
+  const idx = Array.from(g.index!.array);
+  for (const nombre of ['position', 'normal']) {
+    const a = g.attributes[nombre].array;
+    const signo = nombre === 'normal' ? -1 : 1;
+    const b = new Float32Array(a.length * 2);
+    b.set(a);
+    for (let i = 0; i < a.length; i++) b[a.length + i] = a[i] * signo;
+    g.setAttribute(nombre, new THREE.BufferAttribute(b, 3));
+  }
+  const vuelta: number[] = [];
+  for (let i = 0; i < idx.length; i += 3) vuelta.push(idx[i] + n, idx[i + 2] + n, idx[i + 1] + n);
+  g.setIndex(idx.concat(vuelta));
+}
 
 /** Pinta una geometría recién creada (la modifica) y la deja lista para fusionarse con `unir`. */
 export function pieza(
@@ -41,6 +63,7 @@ export function pieza(
   for (const nombre of Object.keys(g.attributes)) {
     if (nombre !== 'position' && nombre !== 'normal') g.deleteAttribute(nombre);
   }
+  if (acabado.doble) conReverso(g);
   const n = g.attributes.position.count;
   const colores = new Float32Array(n * 3);
   const datos = new Float32Array(n * 4);
@@ -182,15 +205,16 @@ export const uniformes = {
 /**
  * Un solo material para pueblo, músicos e instrumentos. Lee `aDatos` por vértice
  * y, en las mallas instanciadas, uniforme (`aTela`), piel (`aPiel`) y marcha (`aMarcha`).
+ *
+ * Solo dibuja las caras de afuera: las láminas llevan `doble`. En el celular, lo que no
+ * es gente usa una luz más barata; ocupa casi toda la pantalla y no se le nota.
  */
-export function crearMaterial(instanciado: boolean, plano = false) {
-  const m = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    roughness: 0.82,
-    metalness: 0,
-    flatShading: plano,
-    side: THREE.DoubleSide,
-  });
+export function crearMaterial(instanciado: boolean, plano = false): THREE.Material {
+  const base = { vertexColors: true, flatShading: plano };
+  const m =
+    ajustes.ligero && !instanciado
+      ? new THREE.MeshLambertMaterial(base)
+      : new THREE.MeshStandardMaterial({ ...base, roughness: 0.82, metalness: 0 });
   m.onBeforeCompile = (s) => {
     s.uniforms.uNoche = uniformes.uNoche;
     s.uniforms.uPulso = uniformes.uPulso;

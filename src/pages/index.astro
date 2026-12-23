@@ -2,7 +2,7 @@
 import '@fontsource-variable/anybody/standard.css';
 import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import '../styles/global.css';
-import { CAPITULOS, CATEGORIAS, CONTACTO, FUENTES, INSTRUMENTOS, REPO } from '../data/contenido';
+import { CAPITULOS, CATEGORIAS, CONTACTO, FUENTES, INSTRUMENTOS } from '../data/contenido';
 import { EDICIONES, HISTORIAL, MUNICIPIOS } from '../data/tipos';
 
 const titulo = 'Samaniego suena | Concurso Departamental de Bandas Musicales';
@@ -232,7 +232,7 @@ const ultimo = EDICIONES.at(-1)!;
         <summary>Fuentes y créditos</summary>
         <ul>{FUENTES.map((f) => <li><a href={f.url}>{f.titulo}</a>. {f.autor}.</li>)}</ul>
         <p>El pueblo, los músicos y los instrumentos son modelos propios. El parque Sol Andino y la parroquia siguen la planta de OpenStreetMap y fotos públicas; las casas y las proporciones son aproximadas. La música es «La Guaneña», melodía tradicional de Nariño, en un arreglo propio que tu navegador genera en vivo; no es una grabación de ninguna banda.</p>
-        <p>Límites municipales: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, con datos del DANE (CC BY 4.0), simplificados. Cabeceras: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>. <a href={REPO}>Código en GitHub</a>.</p>
+        <p>Límites municipales: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, con datos del DANE (CC BY 4.0), simplificados. Cabeceras: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>.</p>
       </details>
     </footer>
 

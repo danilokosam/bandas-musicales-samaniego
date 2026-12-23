@@ -257,7 +257,7 @@ function bandera(franjas: [string, number][]): G[] {
     const pos = g.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin((pos.getX(i) + 1.3) * 2.2) * 0.16);
     g.computeVertexNormals();
-    p.push(pieza(g, c, [1.35, y - h / 2, 0]));
+    p.push(pieza(g, c, [1.35, y - h / 2, 0], [0, 0, 0], { doble: true }));
     y -= h;
   }
   return p;

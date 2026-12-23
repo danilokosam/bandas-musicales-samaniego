@@ -10,7 +10,7 @@ import { Gente, type Persona, type Tipo } from './musicos';
 import { crearOrigen } from './origen';
 import { RONDA, TARIMA, enTarima } from './parque';
 import { crearPueblo } from './pueblo';
-import { uniformes } from './util';
+import { ajustes, uniformes } from './util';
 
 type P3 = [number, number, number];
 type Lugar = 'pueblo' | 'origen' | 'mapa';
@@ -127,6 +127,7 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
   await document.fonts.load('900 40px "Anybody Variable"').catch(() => {});
   await siguienteCuadro();
 
+  ajustes.ligero = ligero;
   const cielo = crearCielo(escena, ligero);
   const lugares = { pueblo: new THREE.Group(), origen: new THREE.Group(), mapa: new THREE.Group() };
   for (const g of Object.values(lugares)) escena.add(g);
@@ -519,7 +520,45 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
 
   let ultimoScroll = 0;
   let enPie = false;
-  addEventListener('scroll', () => (ultimoScroll = performance.now()), { passive: true });
+  for (const e of ['scroll', 'pointerdown']) addEventListener(e, () => (ultimoScroll = performance.now()), { passive: true });
+
+  // Cada lugar se dibuja una vez, a escondidas en un pixel, mientras no hay scroll:
+  // así sus figuras y shaders ya están en la GPU cuando la cámara llega.
+  const porCalentar: (() => void)[] = [];
+  let compilando = false;
+  const listos = new Set<() => void>();
+  const calentar = () => {
+    if (compilando || !porCalentar.length || performance.now() - ultimoScroll < 250) return;
+    const vis = new Map<THREE.Object3D, boolean>();
+    const recorte = new Map<THREE.Object3D, boolean>();
+    escena.traverse((o) => {
+      vis.set(o, o.visible);
+      recorte.set(o, o.frustumCulled);
+      o.frustumCulled = false;
+    });
+    porCalentar[0]();
+    if (listos.has(porCalentar[0])) {
+      porCalentar.shift();
+      renderer.setScissorTest(true);
+      renderer.setScissor(0, 0, 1, 1);
+      renderer.render(escena, camara);
+      renderer.setScissorTest(false);
+    } else {
+      // Primero los shaders, que el navegador compila aparte sin frenar la página.
+      listos.add(porCalentar[0]);
+      compilando = true;
+      void renderer.compileAsync(escena, camara).finally(() => (compilando = false));
+    }
+    for (const [o, v] of vis) o.visible = v;
+    for (const [o, v] of recorte) o.frustumCulled = v;
+  };
+  const soloLugar = (n: Lugar, deNoche: boolean) => () => {
+    for (const [k, g] of Object.entries(lugares)) g.visible = k === n;
+    if (n === 'pueblo') pueblo.grupo.traverse((o) => (o.visible = true));
+    haces.grupo.visible = polvora.grupo.visible = deNoche;
+    for (const [l] of luces) l.visible = deNoche;
+  };
+  porCalentar.push(soloLugar('pueblo', false), soloLugar('pueblo', true));
 
   const cuadro = (ahora: number) => {
     // Con el pie de página encima no hay nada que dibujar.
@@ -528,8 +567,8 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
       document.documentElement.classList.toggle('pie', enPie);
     }
     if (enPie && antes) return;
-    // En el celular: 60 cuadros al moverse y 30 en reposo, para no calentar el equipo.
-    const quieto = ligero && ahora - ultimoScroll > 700 && !saltando && Math.abs(leer() - p) < 0.002;
+    // En el celular: 60 cuadros mientras hay actividad y 30 tras un rato quieto, para no calentarlo.
+    const quieto = ligero && ahora - ultimoScroll > 7000 && !saltando && Math.abs(leer() - p) < 0.002;
     if (ligero && ahora - antes < (quieto ? 30 : 10.5)) return;
     const dt = Math.min(0.05, (ahora - antes) / 1000);
     const real = ahora - antes;
@@ -636,7 +675,12 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
     cielo.seguir(camara.position);
     uniformes.uNoche.value = noche;
     escena.environmentIntensity = 0.42 - noche * 0.24;
-    for (const [l, fz] of luces) l.intensity = fz * noche * (1 + golpe * 0.35);
+    const prendidas = noche > 0.3;
+    for (const [l, fz] of luces) {
+      // De día no alumbran: apagadas del todo, no se calculan en cada pixel.
+      l.visible = prendidas;
+      l.intensity = fz * noche * (1 + golpe * 0.35);
+    }
 
     // Música y movimiento.
     const pulso = banda.pulso(dt);
@@ -697,11 +741,12 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
       }
     }
 
+    calentar();
     renderer.render(escena, camara);
 
     // Si el equipo no da, bajamos la resolución antes que la fluidez.
     if (++cuadros > 40 && real < 200 && !quieto) {
-      lentos = real > 27 ? lentos + 1 : Math.max(0, lentos - 0.5);
+      lentos = real > (ligero ? 21 : 27) ? lentos + 1 : Math.max(0, lentos - 0.5);
       if (lentos > (ligero ? 18 : 45) && dpr > 0.8) {
         dpr = Math.max(0.8, dpr * 0.8);
         sucio = true;
@@ -729,14 +774,7 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
     lugares.mapa.add(bombos.grupo, pie);
     bombos.elegir(edicion, false);
     mapa.resaltar(selMun.value);
-    // Shaders y texturas se preparan de a poco ahora, y no de golpe al llegar.
-    for (const n of ['origen', 'mapa'] as const) {
-      const antesVisible = Object.values(lugares).map((g) => g.visible);
-      for (const g of Object.values(lugares)) g.visible = g === lugares[n];
-      const listo = renderer.compileAsync(escena, camara);
-      Object.values(lugares).forEach((g, k) => (g.visible = antesVisible[k]));
-      await listo;
-    }
+    // Las texturas se suben de a una, y no de golpe al llegar.
     const mapas = new Set<THREE.Texture>();
     for (const n of ['origen', 'mapa'] as const) {
       lugares[n].traverse((o) => {
@@ -748,6 +786,9 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
       renderer.initTexture(t);
       await siguienteCuadro();
     }
+    for (const n of ['origen', 'mapa'] as const) porCalentar.push(soloLugar(n, false), soloLugar(n, true));
+    // Con la escena lista, la banda se graba en memoria para sonar sin cortes.
+    void banda.precargar();
   };
   // Si la visita empieza en un capítulo lejano, no mostramos un lugar vacío.
   if (TOMAS[Math.max(0, Math.round(p))].lugar !== 'pueblo') await conocerResto();

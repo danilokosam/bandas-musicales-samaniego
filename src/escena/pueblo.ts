@@ -152,7 +152,7 @@ export function guirnalda(a: THREE.Vector3, b: THREE.Vector3, caida: number, luc
     pts.push([v.x, v.y, v.z]);
     if (i === n) break;
     if (luces) p.push(pieza(new THREE.SphereGeometry(0.1, 7, 5), '#ffd98a', [v.x, v.y - 0.12, v.z], [0, 0, 0], { luz: 2.2 }));
-    else p.push(pieza(new THREE.CircleGeometry(0.27, 3, -Math.PI / 2).scale(0.8, 1.1, 1), colores[i % 6], [v.x, v.y - 0.16, v.z], [0, ang, 0]));
+    else p.push(pieza(new THREE.CircleGeometry(0.27, 3, -Math.PI / 2).scale(0.8, 1.1, 1), colores[i % 6], [v.x, v.y - 0.16, v.z], [0, ang, 0], { doble: true }));
   }
   p.push(pieza(tubo(pts, [0.014, 0.014], n, 3), '#3a3a40'));
   return p;
