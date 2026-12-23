@@ -1,0 +1,217 @@
+---
+import '@fontsource-variable/anybody/standard.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '../styles/global.css';
+import { CAPITULOS, FUENTES, INSTRUMENTOS, REPO } from '../data/contenido';
+import { EDICIONES, HISTORIAL, MUNICIPIOS } from '../data/tipos';
+
+const titulo = 'Samaniego suena | Concurso Departamental de Bandas Musicales';
+const descripcion =
+  'Recorrido 3D interactivo por el Concurso Departamental de Bandas Musicales de Samaniego, Nariño: su historia desde 1983, sus bandas, sus ganadores y su fiesta de agosto.';
+const url = new URL('/', Astro.site);
+const imagen = new URL('/compartir.jpg', Astro.site);
+const nombres = MUNICIPIOS.map((m) => m.nombre).sort((a, b) => a.localeCompare(b, 'es'));
+const conPodio = nombres.filter((n) => HISTORIAL.has(n));
+const sinPodio = nombres.filter((n) => !HISTORIAL.has(n));
+const faltan = EDICIONES.filter((e) => e.estado === 'sin-datos' || e.estado === 'parcial').map((e) => e.anio);
+const ultimo = EDICIONES.at(-1)!;
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#14203a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="Samaniego suena" />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="saltar" href="#origen">Ir al contenido</a>
+    <canvas id="escena" aria-hidden="true"></canvas>
+    <div id="carga" aria-hidden="true">
+      <svg viewBox="-50 -50 100 100"><path d="M0-46 11-18 33-33 18-11 46 0 18 11 33 33 11 18 0 46-11 18-33 33-18 11-46 0-18-11-33-33-11-18Z"></path></svg>
+    </div>
+    <div id="rotulo" hidden><b></b><span></span></div>
+
+    <header>
+      <a class="marca" href="#inicio" data-ir="inicio">Samaniego suena</a>
+      <button class="sonido" type="button" data-sonido="Encender la banda" aria-pressed="false">
+        <i aria-hidden="true"><s></s><s></s><s></s><s></s></i><span data-texto>Encender la banda</span>
+      </button>
+    </header>
+
+    <nav aria-label="Capítulos">
+      {CAPITULOS.map((c) => <a href={`#${c.id}`} data-ir={c.id}><span>{c.nombre}</span></a>)}
+    </nav>
+
+    <main>
+      <section id="inicio" class="portada">
+        <div class="panel">
+          <h1 id="titulo" tabindex="-1"><span>Samaniego</span> <span>suena</span></h1>
+          <p>Cada agosto, las bandas de Nariño llenan de música este valle. Es el Concurso Departamental de Bandas Musicales, y empezó en 1983.</p>
+          <div class="acciones">
+            <button class="principal" type="button" data-sonido="Encender la banda" aria-pressed="false"><span data-texto>Encender la banda</span></button>
+            <a href="#origen" data-ir="origen">Entrar por la campana</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="origen">
+        <div class="panel">
+          <h2 tabindex="-1">Una tarima sobre tanques de agua</h2>
+          <p>Ruby y Álvaro Santander Bastidas querían música de banda para las fiestas de San Martín de Porres. Traer bandas salía caro, así que propusieron un concurso.</p>
+          <p>El grupo organizador tuvo 52 días. Recogió la plata puerta a puerta, en cajas de cartón, y levantó la tarima en la plaza de mercado, sobre tanques llenos de agua y adornada con esteras.</p>
+          <p>Del 19 al 21 de agosto de 1983 tocaron seis bandas. Ganó la <strong>Banda 20 de Septiembre, de Puerres</strong>.</p>
+        </div>
+      </section>
+
+      <section id="desfile">
+        <div class="panel">
+          <h2 tabindex="-1">La calle es de las bandas</h2>
+          <p>La fiesta se abre con el desfile. Las delegaciones cruzan el pueblo tocando, y la gente las espera en los andenes con melcocha, choclo asado y helado de paila.</p>
+          <dl class="cifras">
+            <div><dt>bandas en 2026</dt><dd>30</dd></div>
+            <div><dt>artistas cada año, aproximadamente</dt><dd>3.000</dd></div>
+          </dl>
+          <p class="pista">Toca a un músico para escuchar su instrumento.</p>
+        </div>
+      </section>
+
+      <section id="banda">
+        <div class="panel">
+          <h2 tabindex="-1">Arma tu banda</h2>
+          <p>Quita y suma secciones para oír qué hace cada una. También puedes tocarlas en la tarima.</p>
+          <div class="secciones" role="group" aria-label="Secciones de la banda">
+            {INSTRUMENTOS.map((i) => (
+              <button type="button" data-seccion={i.id} aria-pressed="true"><b>{i.nombre}</b><span>{i.papel}</span></button>
+            ))}
+          </div>
+          <button class="texto" type="button" data-todos>Dejar solo la percusión</button>
+        </div>
+      </section>
+
+      <section id="danzas">
+        <div class="panel">
+          <h2 tabindex="-1">Sombreros al aire</h2>
+          <p>Desde el año 2000, el concurso comparte la fiesta con el Encuentro Internacional de Danzas Folclóricas. Los tríos se sumaron después, como abrebocas.</p>
+          <p>En 2025, la tarde del sábado fue para las danzas tradicionales: las faldas y los sombreros se tomaron el pueblo antes de la noche de papayeras.</p>
+        </div>
+      </section>
+
+      <section id="municipios">
+        <div class="panel">
+          <h2 tabindex="-1">Todo Nariño llega a Samaniego</h2>
+          <p>Cada municipio crece según sus primeros puestos documentados desde 1983, sumando todas las categorías. Samaniego está en fucsia.</p>
+          <label for="municipio">Municipio</label>
+          <select id="municipio">
+            <optgroup label="Con podio">{conPodio.map((n) => <option selected={n === 'Samaniego'}>{n}</option>)}</optgroup>
+            <optgroup label="Sin podio documentado">{sinPodio.map((n) => <option>{n}</option>)}</optgroup>
+          </select>
+          <div id="detalle-municipio" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="palmares">
+        <div class="panel">
+          <h2 tabindex="-1">42 ediciones, dos silencios</h2>
+          <p>Un bombo por cada año. Los dos apagados son 1994 y 2023, cuando la violencia no dejó tocar.</p>
+          <div class="anio">
+            <button type="button" id="anterior" aria-label="Año anterior">‹</button>
+            <input type="range" id="anio" min="1983" max="2026" step="1" value="2026" aria-label="Año del concurso" />
+            <button type="button" id="siguiente" aria-label="Año siguiente">›</button>
+          </div>
+          <div id="ficha" aria-live="polite" tabindex="0" role="region" aria-label="Resultados del año">
+            {EDICIONES.map((e) => (
+              <article data-anio={e.anio} hidden={e !== ultimo}>
+                <h3>{e.anio}<span>{e.romano ? `Edición ${e.romano}` : 'Sin concurso'}{e.fechas && `, ${e.fechas[0].toLowerCase()}${e.fechas.slice(1)}`}</span></h3>
+                {e.resultados.map((r) => (
+                  <div>
+                    {(e.resultados.length > 1 || r.categoria !== 'General') && <h4>{r.categoria.length === 1 ? `Categoría ${r.categoria}` : r.categoria}</h4>}
+                    <ol>
+                      {r.puestos.map((p) => (
+                        <li value={p.puesto}>{p.municipio ? <><b>{p.banda}</b>{!p.banda.endsWith(p.municipio) && `, ${p.municipio}`}</> : 'Se declaró desierto'}</li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+                {e.estado === 'sin-datos' && e.anio !== 2020 && <p>Nos faltan los ganadores de este año. <a href={`${REPO}/issues/new?title=${encodeURIComponent(`Ganadores ${e.anio}`)}`}>¿Los tienes?</a></p>}
+                {e.nota && <p>{e.nota}</p>}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="noche">
+        <div class="panel">
+          <h2 tabindex="-1">Hasta que amanezca</h2>
+          <p>Con la pólvora arranca la noche. Las bandas fiesteras se reparten por el pueblo y tocan sin parar; en 2025, la que aguantó hasta el amanecer recibió un reconocimiento especial.</p>
+          <p>La próxima edición será la <strong>XLIII, en agosto de 2027</strong>. Las fechas exactas están por confirmar.</p>
+          <p class="pista">Toca el cielo para lanzar pólvora.</p>
+          <div class="acciones">
+            <button class="principal" type="button" id="compartir">Compartir</button>
+            <a href="#inicio" data-ir="inicio">Volver a empezar</a>
+          </div>
+          <p id="aviso" role="status"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <h2>Una música que se hereda</h2>
+        <p>Muchas bandas de Nariño son escuelas: ahí aprenden niñas, niños y jóvenes. El concurso les da escenario y también camino. En octubre de 2026, la Banda Escuela Colombia, de Gualmatán, y A Son de Qué, de Pasto, llegaron a Paipa con el aval de Samaniego y ganaron sus categorías en el Concurso Nacional.</p>
+        <p>En agosto de 2025 se presentó en la Cámara de Representantes un proyecto de ley para declarar el concurso Patrimonio Cultural Inmaterial de la Nación.</p>
+      </div>
+      <div>
+        <h2>Ayuda a completar la memoria</h2>
+        <p>Los resultados de {faltan.slice(0, -1).join(', ')} y {faltan.at(-1)} están incompletos o no aparecen en las fuentes consultadas. Si tienes un afiche, un programa o un acta, <a href={`${REPO}/issues`}>escríbenos en GitHub</a>.</p>
+        <p>Este es un proyecto ciudadano e independiente. No es un sitio oficial de la Alcaldía de Samaniego ni de la organización del concurso.</p>
+      </div>
+      <details>
+        <summary>Fuentes y créditos</summary>
+        <ul>{FUENTES.map((f) => <li><a href={f.url}>{f.titulo}</a>. {f.autor}.</li>)}</ul>
+        <p>El pueblo, los músicos y los instrumentos son modelos propios, una interpretación libre y no un plano de Samaniego. La música es una pieza original generada en tu navegador; no es una grabación de ninguna banda.</p>
+        <p>Límites municipales: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, con datos del DANE (CC BY 4.0), simplificados. Cabeceras: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>. <a href={REPO}>Código en GitHub</a>.</p>
+      </details>
+    </footer>
+
+    <script>
+      const carga = document.getElementById('carga')!;
+      const raiz = document.documentElement;
+      import('../escena/principal')
+        .then(({ iniciar }) => iniciar(document.getElementById('escena') as HTMLCanvasElement))
+        .catch((e) => {
+          console.error(e);
+          raiz.classList.add('sin-3d');
+        })
+        .finally(() => carga.remove());
+
+      const aviso = document.getElementById('aviso')!;
+      document.getElementById('compartir')!.addEventListener('click', async () => {
+        const datos = { title: 'Samaniego suena', text: 'Recorre en 3D el Concurso Departamental de Bandas Musicales de Samaniego, Nariño.', url: location.origin };
+        try {
+          if (navigator.share) await navigator.share(datos);
+          else {
+            await navigator.clipboard.writeText(datos.url);
+            aviso.textContent = 'Enlace copiado.';
+          }
+        } catch (e) {
+          if ((e as Error).name !== 'AbortError') aviso.textContent = `Copia este enlace: ${datos.url}`;
+        }
+      });
+    </script>
+  </body>
+</html>

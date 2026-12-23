@@ -1,0 +1,1808 @@
+[
+ {
+  "anio": 1983,
+  "edicion": 1,
+  "romano": "I",
+  "fechas": "19 al 21 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Dos de Julio",
+      "municipio": "Ancuyá"
+     }
+    ]
+   }
+  ],
+  "nota": "Premio de la Simpatía: banda de Buesaco. Jurado: Maruja Hinestroza de Rosero y maestro Fausto Martínez.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1984,
+  "edicion": 2,
+  "romano": "II",
+  "fechas": "24 al 26 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Dos de Julio",
+      "municipio": "Ancuyá"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda de Linares",
+      "municipio": "Linares"
+     }
+    ]
+   }
+  ],
+  "nota": "Premio de la Simpatía: banda de Santiago (Putumayo).",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1985,
+  "edicion": 3,
+  "romano": "III",
+  "fechas": "30 y 31 de agosto y 1 de septiembre",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Desierto",
+      "municipio": null
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Dos de Julio",
+      "municipio": "Ancuyá"
+     }
+    ]
+   }
+  ],
+  "nota": "El primer puesto se declaró desierto. La Banda Nariño participó como invitada de honor.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1986,
+  "edicion": 4,
+  "romano": "IV",
+  "fechas": "22 al 24 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Dos de Julio",
+      "municipio": "Ancuyá"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda de Linares",
+      "municipio": "Linares"
+     }
+    ]
+   }
+  ],
+  "nota": "Hubo concurso de mejor interpretación del porro «Mi tierra», que ganó la banda de Aldana. La Banda Nariño participó como invitada.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1987,
+  "edicion": 5,
+  "romano": "V",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda de Ipiales",
+      "municipio": "Ipiales"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda de Pupiales",
+      "municipio": "Pupiales"
+     }
+    ]
+   }
+  ],
+  "nota": "Jurado: maestro Jorge Villamil. Concurso de mejor interpretación del porro «Travesuras», de José Levi Quintero, que ganó la banda de Córdoba.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1988,
+  "edicion": 6,
+  "romano": "VI",
+  "fechas": "5 al 7 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda de Córdoba",
+      "municipio": "Córdoba"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda de Aldana",
+      "municipio": "Aldana"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda de Ospina",
+      "municipio": "Ospina"
+     }
+    ]
+   }
+  ],
+  "nota": "Jurado: maestro Rafael Escalona. Concurso de mejor interpretación del porro «Carnaval en Samaniego», de Armando Rúales, que ganó la banda de El Tambo. La Banda Nariño participó como invitada.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1989,
+  "edicion": 7,
+  "romano": "VII",
+  "fechas": "4 al 6 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda de El Contadero",
+      "municipio": "Contadero"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda de Sapuyes",
+      "municipio": "Sapuyes"
+     },
+     {
+      "puesto": 4,
+      "banda": "Banda de Túquerres",
+      "municipio": "Túquerres"
+     }
+    ]
+   }
+  ],
+  "nota": "Jorge Villamil Cordovez fue coordinador de jurados. Mejor interpretación del pasillo «Ansiedad», de Román Humberto Melo: banda de Pupiales. La Banda Nariño participó como invitada.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1990,
+  "edicion": 8,
+  "romano": "VIII",
+  "fechas": "3 al 5 de agosto",
+  "estado": "parcial",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda de San Pablo",
+      "municipio": "San Pablo"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda de Sapuyes",
+      "municipio": "Sapuyes"
+     }
+    ]
+   }
+  ],
+  "nota": "La obra obligatoria fue el pasillo «Ansiedad», de Román Humberto Melo. La tesis no registra el tercer puesto.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1991,
+  "edicion": 9,
+  "romano": "IX",
+  "fechas": "16 al 18 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Guardia de Honor",
+      "municipio": "Pupiales"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Dos de Julio",
+      "municipio": "Ancuyá"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 4,
+      "banda": "Banda de Córdoba",
+      "municipio": "Córdoba"
+     }
+    ]
+   }
+  ],
+  "nota": "Obra obligatoria: «Mi retoño», de Víctor Domínguez; la mejor interpretación fue de la banda de Córdoba. Obra inédita: banda de El Contadero (director y compositor Rodrigo Romero).",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1992,
+  "edicion": 10,
+  "romano": "X",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Dos de Julio",
+      "municipio": "Ancuyá"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Institución Goretti",
+      "municipio": "Pasto"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     }
+    ]
+   }
+  ],
+  "nota": "Maestro homenajeado: Raúl Rosero Polo.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1993,
+  "edicion": 11,
+  "romano": "XI",
+  "fechas": "3 al 5 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda San Pedro",
+      "municipio": "Cumbal"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Guardia de Honor",
+      "municipio": "Pupiales"
+     },
+     {
+      "puesto": 4,
+      "banda": "Banda Aurelio Arturo",
+      "municipio": "La Unión"
+     }
+    ]
+   }
+  ],
+  "nota": "Jurado: maestro Rafael Escalona. Obra obligatoria: «Daniel en Tajumbino», de Luis Pazos Moncayo, mejor interpretada por la Banda 20 de Septiembre. En el miniconcurso Homenaje a Samaniego ganó la Banda San Pedro de Cumbal.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1994,
+  "edicion": null,
+  "romano": null,
+  "fechas": null,
+  "estado": "no-realizada",
+  "resultados": [],
+  "nota": "No hubo concurso: ese año fue asesinado el alcalde de Samaniego, Luis Alejandro Bastidas Morales.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1995,
+  "edicion": 12,
+  "romano": "XII",
+  "fechas": "3 al 5 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Dos de Julio",
+      "municipio": "Ancuyá"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda de Catambuco",
+      "municipio": "Pasto"
+     }
+    ]
+   }
+  ],
+  "nota": "Obra obligatoria: «Soy samaniegüense», de Leonardo Jiménez Ordóñez, quien recibió la medalla Arnulfo Briceño. Obra inédita: Banda Santa Cecilia de Guachucal.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1996,
+  "edicion": 13,
+  "romano": "XIII",
+  "fechas": "15 al 18 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Dos de Julio",
+      "municipio": "Ancuyá"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Bolívar",
+      "municipio": "Túquerres"
+     }
+    ]
+   }
+  ],
+  "nota": "Obra obligatoria: «Pinceladas», de Álvaro Martínez Betancourth, interpretada mejor por la Banda Bolívar. Medalla Arnulfo Briceño a su compositor y homenaje póstumo al músico Hipólito Acosta con la medalla Alma Nariñense.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1997,
+  "edicion": 14,
+  "romano": "XIV",
+  "fechas": "14 al 17 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Dos de Julio",
+      "municipio": "Ancuyá"
+     }
+    ]
+   }
+  ],
+  "nota": "La fuente registra al ganador como «Banda Juvenil» de Samaniego. Obra homenajeada: «El cafetero», de Maruja Hinestroza de Rosero, mejor interpretada por la Banda Dos de Julio.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1998,
+  "edicion": 15,
+  "romano": "XV",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Guardia de Honor",
+      "municipio": "Pupiales"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda de Córdoba",
+      "municipio": "Córdoba"
+     }
+    ]
+   }
+  ],
+  "nota": "Obra obligatoria: el pasillo «Marcela», de Heriberto Morán Vivaz, mejor interpretado por la Banda Guardia de Honor.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 1999,
+  "edicion": 16,
+  "romano": "XVI",
+  "fechas": "14 al 16 de agosto",
+  "estado": "parcial",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     }
+    ]
+   }
+  ],
+  "nota": "La tesis no registra el segundo ni el tercer puesto.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2000,
+  "edicion": 17,
+  "romano": "XVII",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "A",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Guardia de Honor",
+      "municipio": "Pupiales"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Bolívar",
+      "municipio": "Túquerres"
+     }
+    ]
+   },
+   {
+    "categoria": "B",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda de La Unión",
+      "municipio": "La Unión"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Noé Rosero",
+      "municipio": "El Tambo"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Salvador Marro",
+      "municipio": "Los Andes"
+     }
+    ]
+   }
+  ],
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2001,
+  "edicion": 18,
+  "romano": "XVIII",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "A",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Bolívar",
+      "municipio": "Túquerres"
+     }
+    ]
+   },
+   {
+    "categoria": "B",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Salvador Marro",
+      "municipio": "Los Andes"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Noé Rosero",
+      "municipio": "El Tambo"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Bolívar",
+      "municipio": "Guachucal"
+     }
+    ]
+   }
+  ],
+  "nota": "La fuente no rotula el primer cuadro; se ubica en la categoría A por el orden del documento.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2002,
+  "edicion": 19,
+  "romano": "XIX",
+  "fechas": "14 al 16 de diciembre",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Noé Rosero",
+      "municipio": "El Tambo"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Salvador Marro",
+      "municipio": "Los Andes"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda San Pedro",
+      "municipio": "Cumbal"
+     }
+    ]
+   }
+  ],
+  "nota": "La tesis da las fechas en diciembre de 2002. Premio solista: el percusionista Edward Chaves, de la banda de Los Andes.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2003,
+  "edicion": 20,
+  "romano": "XX",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Salvador Marro",
+      "municipio": "Los Andes"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     }
+    ]
+   }
+  ],
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2004,
+  "edicion": 21,
+  "romano": "XXI",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "Mayores",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Salvador Marro",
+      "municipio": "Los Andes"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Guardia de Honor",
+      "municipio": "Pupiales"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda 7 de Septiembre",
+      "municipio": "La Llanada"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     }
+    ]
+   }
+  ],
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2005,
+  "edicion": 22,
+  "romano": "XXII",
+  "fechas": "14 al 16 de agosto",
+  "estado": "parcial",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Noé Rosero",
+      "municipio": "El Tambo"
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Red de Escuelas de Formación Musical",
+      "municipio": "Pasto"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Túquerres",
+      "municipio": "Túquerres"
+     }
+    ]
+   }
+  ],
+  "nota": "La tesis no rotula la categoría del primer puesto ni registra los demás. Premio de la Simpatía: Banda Colombia de Gualmatán.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2006,
+  "edicion": 23,
+  "romano": "XXIII",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "General",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Guardia de Honor",
+      "municipio": "Pupiales"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Red de Escuelas de Formación Musical",
+      "municipio": "Pasto"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Sonidos de Vida",
+      "municipio": "Túquerres"
+     }
+    ]
+   }
+  ],
+  "nota": "La tesis no rotula la primera categoría. Premio de la Simpatía: Banda Colombia de Gualmatán.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2007,
+  "edicion": 24,
+  "romano": "XXIV",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "Mayores",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Salvador Marro",
+      "municipio": "Los Andes"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Colombia",
+      "municipio": "Gualmatán"
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Sonidos de Vida",
+      "municipio": "Túquerres"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Semillas de Paz",
+      "municipio": "Imués"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda San Andrés",
+      "municipio": "San Andrés de Tumaco"
+     }
+    ]
+   }
+  ],
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2008,
+  "edicion": 25,
+  "romano": "XXV",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "Mayores",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda de Ipiales",
+      "municipio": "Ipiales"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda de Carlosama",
+      "municipio": "Cuaspud"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Semillas de Paz",
+      "municipio": "Imués"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Sonidos de Vida",
+      "municipio": "Túquerres"
+     },
+     {
+      "puesto": 3,
+      "banda": "Red de Escuelas de Formación Musical",
+      "municipio": "Pasto"
+     }
+    ]
+   }
+  ],
+  "nota": "Premio de la Simpatía: Banda San Andrés de Tumaco.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2009,
+  "edicion": 26,
+  "romano": "XXVI",
+  "fechas": "13 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "Mayores",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Salvador Marro",
+      "municipio": "Los Andes"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Notas de Esperanza",
+      "municipio": "Sapuyes"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Brisas de Funes",
+      "municipio": "Funes"
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Red de Escuelas de Formación Musical",
+      "municipio": "Pasto"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Semillas de Paz",
+      "municipio": "Imués"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     }
+    ]
+   },
+   {
+    "categoria": "Infantil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Policarpa Salavarrieta",
+      "municipio": "Iles"
+     },
+     {
+      "puesto": 2,
+      "banda": "Red de Escuelas de Formación Musical",
+      "municipio": "Pasto"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda San Rafael",
+      "municipio": "Tangua"
+     }
+    ]
+   }
+  ],
+  "nota": "Participó como invitada la Banda Sinfónica de Candelaria (Valle).",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2010,
+  "edicion": 27,
+  "romano": "XXVII",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "Mayores",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Semillas de Paz",
+      "municipio": "Imués"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Notas de Esperanza",
+      "municipio": "Sapuyes"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Colombia",
+      "municipio": "Gualmatán"
+     },
+     {
+      "puesto": 4,
+      "banda": "Banda 7 de Septiembre",
+      "municipio": "La Llanada"
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda San Andrés",
+      "municipio": "San Andrés de Tumaco"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Sonidos de Vida",
+      "municipio": "Túquerres"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     }
+    ]
+   },
+   {
+    "categoria": "Infantil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Infantil Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda San Rafael",
+      "municipio": "Tangua"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda INEM",
+      "municipio": "Pasto"
+     }
+    ]
+   }
+  ],
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2011,
+  "edicion": 28,
+  "romano": "XXVIII",
+  "fechas": "14 al 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "Mayores",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Semillas de Paz",
+      "municipio": "Imués"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Notas de Esperanza",
+      "municipio": "Sapuyes"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Salvador Marro",
+      "municipio": "Los Andes"
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda San Andrés",
+      "municipio": "San Andrés de Tumaco"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     }
+    ]
+   },
+   {
+    "categoria": "Infantil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Valentina",
+      "municipio": "Linares"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda San Rafael",
+      "municipio": "Tangua"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda INEM",
+      "municipio": "Pasto"
+     }
+    ]
+   }
+  ],
+  "nota": "En la tesis las columnas de la categoría juvenil salieron desalineadas; el orden se reconstruyó así: 1.º Banda Nariño, 2.º San Andrés de Tumaco, 3.º 20 de Septiembre de Puerres.",
+  "fuente": {
+   "titulo": "Historia del Concurso de Bandas Musicales en Samaniego (Universidad de Nariño, 2012)",
+   "url": "https://sired.udenar.edu.co/5042/1/85501.pdf"
+  }
+ },
+ {
+  "anio": 2012,
+  "edicion": 29,
+  "romano": "XXIX",
+  "fechas": "",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "Infantil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda de Linares",
+      "municipio": "Linares"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda de Ipiales",
+      "municipio": "Ipiales"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda de Leiva",
+      "municipio": "Leiva"
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda de Imués",
+      "municipio": "Imués"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda de Tangua",
+      "municipio": "Tangua"
+     }
+    ]
+   },
+   {
+    "categoria": "Mayores",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda de Sapuyes",
+      "municipio": "Sapuyes"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda de Los Andes",
+      "municipio": "Los Andes"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda de Cumbitara",
+      "municipio": "Cumbitara"
+     }
+    ]
+   },
+   {
+    "categoria": "Fiestera",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda de Puerres",
+      "municipio": "Puerres"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda de Túquerres",
+      "municipio": "Túquerres"
+     }
+    ]
+   }
+  ],
+  "nota": "La fuente solo da el municipio de cada puesto; salvo la Banda Nariño, el nombre de la banda es genérico. Mejor director: Albeiro Ortiz (Imués). Jurado con el maestro italiano Stefano Eulogi.",
+  "fuente": {
+   "titulo": "Terminó Concurso departamental de bandas en Samaniego (Informativo del Guaico, 2012)",
+   "url": "https://informativodelguaico.com/termino-concurso-departamental-de/"
+  }
+ },
+ {
+  "anio": 2013,
+  "edicion": 30,
+  "romano": "XXX",
+  "fechas": null,
+  "estado": "parcial",
+  "resultados": [
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda de Tangua",
+      "municipio": "Tangua"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda de Iles",
+      "municipio": "Iles"
+     }
+    ]
+   }
+  ],
+  "nota": "Solo se conoce la categoría juvenil (Sol de oro, Sol de plata y Sol de bronce). Participaron 30 bandas.",
+  "fuente": {
+   "titulo": "Banda Sinfónica Juvenil Nariño de Samaniego (BSJNS)",
+   "url": "https://bsjns1.wixsite.com/bsjns"
+  }
+ },
+ {
+  "anio": 2014,
+  "edicion": 31,
+  "romano": "XXXI",
+  "fechas": null,
+  "estado": "sin-datos",
+  "resultados": [],
+  "fuente": null
+ },
+ {
+  "anio": 2015,
+  "edicion": 32,
+  "romano": "XXXII",
+  "fechas": null,
+  "estado": "sin-datos",
+  "resultados": [],
+  "fuente": null
+ },
+ {
+  "anio": 2016,
+  "edicion": 33,
+  "romano": "XXXIII",
+  "fechas": null,
+  "estado": "sin-datos",
+  "resultados": [],
+  "fuente": null
+ },
+ {
+  "anio": 2017,
+  "edicion": 34,
+  "romano": "XXXIV",
+  "fechas": null,
+  "estado": "sin-datos",
+  "resultados": [],
+  "fuente": null
+ },
+ {
+  "anio": 2018,
+  "edicion": 35,
+  "romano": "XXXV",
+  "fechas": null,
+  "estado": "sin-datos",
+  "resultados": [],
+  "fuente": null
+ },
+ {
+  "anio": 2019,
+  "edicion": 36,
+  "romano": "XXXVI",
+  "fechas": null,
+  "estado": "sin-datos",
+  "resultados": [],
+  "fuente": null
+ },
+ {
+  "anio": 2020,
+  "edicion": 37,
+  "romano": "XXXVII",
+  "fechas": null,
+  "estado": "sin-datos",
+  "resultados": [],
+  "nota": "Por la pandemia no hubo concurso presencial. Se hizo el Encuentro Virtual de Bandas por la Esperanza y la Solidaridad, con 20 bandas y menciones de honor, sin clasificación.",
+  "fuente": {
+   "titulo": "Música virtual: Samaniego, Nariño, celebra su encuentro de bandas en cuarentena (Radio Nacional de Colombia)",
+   "url": "https://radionacional.co/musica/musica-virtual-samaniego-narino-celebra-su-encuentro-de-bandas-en-cuarentena"
+  }
+ },
+ {
+  "anio": 2021,
+  "edicion": 38,
+  "romano": "XXXVIII",
+  "fechas": "",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "Básica",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda 7 de Septiembre",
+      "municipio": "La Llanada"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Noé Rosero",
+      "municipio": "El Tambo"
+     }
+    ]
+   },
+   {
+    "categoria": "Fiestera",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Notas de Esperanza",
+      "municipio": "Sapuyes"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Escuela Colombia",
+      "municipio": "Gualmatán"
+     }
+    ]
+   },
+   {
+    "categoria": "Infantil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Escuela de Formación Musical de Buesaco",
+      "municipio": "Buesaco"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Bertha Beatriz Bravo",
+      "municipio": "Córdoba"
+     }
+    ]
+   }
+  ],
+  "nota": "Participaron 30 bandas.",
+  "fuente": {
+   "titulo": "Ganadores del XXXVIII Concurso Departamental de Bandas Musicales (Informativo del Guaico)",
+   "url": "https://informativodelguaico.com/ganadores-del-xxxviii-concurso-departamental-de-bandas-musicales/"
+  }
+ },
+ {
+  "anio": 2022,
+  "edicion": 39,
+  "romano": "XXXIX",
+  "fechas": "11 al 14 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "Infantil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Escuela de Formación Musical de Buesaco",
+      "municipio": "Buesaco",
+      "puntaje": 791
+     },
+     {
+      "puesto": 2,
+      "banda": "Red de Escuelas de Formación Musical",
+      "municipio": "Pasto",
+      "puntaje": 760
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Aurelio Arturo",
+      "municipio": "La Unión",
+      "puntaje": 746
+     }
+    ]
+   },
+   {
+    "categoria": "Básica",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Crescendo",
+      "municipio": "Gualmatán",
+      "puntaje": 814
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Armonías del Chambú",
+      "municipio": "Mallama",
+      "puntaje": 780
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda 7 de Septiembre",
+      "municipio": "La Llanada",
+      "puntaje": 742
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego",
+      "puntaje": 813
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Guardia de Honor",
+      "municipio": "Pupiales",
+      "puntaje": 745
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres",
+      "puntaje": 737
+     }
+    ]
+   },
+   {
+    "categoria": "Fiestera",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Escuela Colombia",
+      "municipio": "Gualmatán",
+      "puntaje": 864
+     },
+     {
+      "puesto": 2,
+      "banda": "A Son de Qué",
+      "municipio": "Pasto",
+      "puntaje": 745
+     }
+    ]
+   }
+  ],
+  "nota": "Participaron 29 bandas. Jurado: Lenin Felipe García Llano, Jorge Luis Jaramillo y Telso Cagiga.",
+  "fuente": {
+   "titulo": "Con gran éxito se llevó a cabo la XXXIX Versión del Concurso Departamental de Bandas en Samaniego (Radio Viva Fénix)",
+   "url": "https://www.radiovivafenix.com/780/noticia/musica-y-entretenimiento/con-gran-exito-se-llevo-a-cabo-la-xxxix-version-del-concurso-departamental-de-bandas-en-samaniego-narino"
+  },
+  "fuentesAdicionales": [
+   {
+    "titulo": "Culminó la XXXIX versión del Concurso Departamental de Bandas de Samaniego (Radio Nacional de Colombia)",
+    "url": "https://www.radionacional.co/musica/ganadores-concurso-departamental-de-bandas-de-samaniego-narino"
+   }
+  ]
+ },
+ {
+  "anio": 2023,
+  "edicion": null,
+  "romano": null,
+  "fechas": null,
+  "estado": "no-realizada",
+  "resultados": [],
+  "nota": "No hubo concurso, por la crisis de desplazamiento causada por el conflicto armado.",
+  "fuente": null
+ },
+ {
+  "anio": 2024,
+  "edicion": 40,
+  "romano": "XL",
+  "fechas": null,
+  "estado": "sin-datos",
+  "resultados": [],
+  "fuente": null
+ },
+ {
+  "anio": 2025,
+  "edicion": 41,
+  "romano": "XLI",
+  "fechas": "15 al 17 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "Infantil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Bertha Beatriz Bravo",
+      "municipio": "Córdoba"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Dos de Julio",
+      "municipio": "Ancuyá"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Semillas de Paz",
+      "municipio": "Imués"
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda 7 de Septiembre",
+      "municipio": "La Llanada"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Escuela Colombia",
+      "municipio": "Gualmatán"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Escuela de Música San Pablo",
+      "municipio": "Ricaurte"
+     }
+    ]
+   },
+   {
+    "categoria": "Básica",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Salvador Marro",
+      "municipio": "Los Andes"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego"
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres"
+     }
+    ]
+   },
+   {
+    "categoria": "Fiestera Tradicional",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Corporación de Músicos",
+      "municipio": "Túquerres"
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Renacer",
+      "municipio": "Taminango"
+     }
+    ]
+   },
+   {
+    "categoria": "Fiestera Académica",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Escuela de Música Semillas de Paz",
+      "municipio": "Imués"
+     }
+    ]
+   }
+  ],
+  "nota": "Participaron 29 bandas y más de 3.000 músicos. Edición dedicada a la paz. Jurado: Christiam Camilo Malagón, Nelcy Viviana Salazar, Carlos René Ordóñez Mora, Madelein Wigth, Alejandro Anaya Gutiérrez y Ferney Oswaldo Lucero Calvachi.",
+  "fuente": {
+   "titulo": "XLI Concurso Departamental de Bandas Musicales en Samaniego: Música para transformar territorios y construir país (Radio Nacional de Colombia)",
+   "url": "https://www.radionacional.co/cultura/xli-concurso-departamental-de-bandas-musicales-en-samaniego-musica-para-transformar"
+  }
+ },
+ {
+  "anio": 2026,
+  "edicion": 42,
+  "romano": "XLII",
+  "fechas": "Hasta el 16 de agosto",
+  "estado": "documentada",
+  "resultados": [
+   {
+    "categoria": "Infantil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Escuela Colombia",
+      "municipio": "Gualmatán",
+      "puntaje": 86.8
+     },
+     {
+      "puesto": 2,
+      "banda": "Escuela de Formación Artística Musical de Guaitarilla",
+      "municipio": "Guaitarilla",
+      "puntaje": 85.75
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Escuela de Música Guadalupana",
+      "municipio": "Pasto",
+      "puntaje": 81.3
+     }
+    ]
+   },
+   {
+    "categoria": "Juvenil",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Red de Escuelas de Formación Musical",
+      "municipio": "Pasto",
+      "puntaje": 88
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Dos de Julio",
+      "municipio": "Ancuyá",
+      "puntaje": 84.75
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Bertha Beatriz Bravo",
+      "municipio": "Córdoba",
+      "puntaje": 81.083
+     }
+    ]
+   },
+   {
+    "categoria": "Básica",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda 20 de Septiembre",
+      "municipio": "Puerres",
+      "puntaje": 83.29
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Nariño",
+      "municipio": "Samaniego",
+      "puntaje": 82.58
+     },
+     {
+      "puesto": 3,
+      "banda": "Banda Salvador Marro",
+      "municipio": "Los Andes",
+      "puntaje": 81.16
+     }
+    ]
+   },
+   {
+    "categoria": "Fiestera Académica",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "A Son de Qué",
+      "municipio": "Pasto",
+      "puntaje": 96.45
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Notas de Esperanza",
+      "municipio": "Sapuyes",
+      "puntaje": 92.2
+     }
+    ]
+   },
+   {
+    "categoria": "Fiestera Tradicional",
+    "puestos": [
+     {
+      "puesto": 1,
+      "banda": "Banda Fiestera de Guaitarilla",
+      "municipio": "Guaitarilla",
+      "puntaje": 90.41
+     },
+     {
+      "puesto": 2,
+      "banda": "Banda Musical Fátima",
+      "municipio": "Linares",
+      "puntaje": 89.33
+     }
+    ]
+   }
+  ],
+  "nota": "Mejor Obra Nariñense: la Red de Escuelas de Pasto con «Territorios» (89 puntos). A Son de Qué recibió además el estímulo homenaje Fruco y Sus Tesos (96,5 puntos). Invitadas: Banda Sinfónica Charlie Parker (Putumayo) y Escuela de Música Nuevo Horizonte (Tumaco).",
+  "fuente": {
+   "titulo": "Estos fueron los ganadores del XLII Concurso Departamental de Bandas Musicales de Samaniego (Informativo del Guaico)",
+   "url": "https://informativodelguaico.com/estos-fueron-los-ganadores-del-xlii-concurso-departamental-de-bandas-musicales-de-samaniego/"
+  },
+  "fuentesAdicionales": [
+   {
+    "titulo": "Nariño proyecta sus bandas musicales a escenarios nacionales luego del XLII Concurso Departamental de Samaniego (Gobernación de Nariño)",
+    "url": "https://narino.gov.co/noticias/narino-proyecta-sus-bandas-musicales-a-escenarios-nacionales-luego-del-xlii-concurso-departamental-de-samaniego/"
+   }
+  ]
+ }
+]
