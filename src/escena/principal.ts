@@ -8,7 +8,8 @@ import { crearBombos, crearEspejo, crearMapa } from './mapa';
 import { crearConfeti, crearHaces } from './fiesta';
 import { Gente, type Persona, type Tipo } from './musicos';
 import { crearOrigen } from './origen';
-import { TARIMA, crearPueblo } from './pueblo';
+import { RONDA, TARIMA, enTarima } from './parque';
+import { crearPueblo } from './pueblo';
 import { uniformes } from './util';
 
 type P3 = [number, number, number];
@@ -26,7 +27,12 @@ interface Toma {
   foco: P3;
 }
 
-const SOLISTA: P3 = [-0.95, 0.03, 8.6];
+const SOLISTA: P3 = [-7.5, 0.03, 13];
+/** Punto visto desde la tarima, con el público en +z. */
+const T3 = (x: number, y: number, z: number): P3 => {
+  const [a, b] = enTarima(x, z);
+  return [a, y, b];
+};
 const ESC_SOLISTA = 1.16;
 const BOCA: P3 = [SOLISTA[0], 2.18 * ESC_SOLISTA, SOLISTA[2] + 0.2 * ESC_SOLISTA];
 const BOMBOS: P3 = [62, 9.6, -6];
@@ -35,10 +41,10 @@ const TOMAS: Toma[] = [
   {
     lugar: 'pueblo',
     hora: { cenit: '#3a78c2', horizonte: '#ffd3a6', sol: '#ffd09a', intensidad: 3, ambiente: 1.5, dir: [0.55, 0.62, 0.7], noche: 0.12, niebla: 620 },
-    desde: [[-1.5, 1.7, 12.5], [-1.75, 3.0, 4]],
-    hasta: [[-1.2, 1.95, 11.9], [-1.4, 2.95, 4]],
+    desde: [[-8.05, 1.7, 16.9], [-8.3, 3.0, 8.4]],
+    hasta: [[-7.75, 1.95, 16.3], [-7.95, 2.95, 8.4]],
     salida: [[BOCA[0], BOCA[1] - 0.02, BOCA[2] + 0.12], [BOCA[0], BOCA[1], BOCA[2] - 3]],
-    foco: [-2, 0, -4],
+    foco: [-8, 0, 0],
   },
   {
     lugar: 'origen',
@@ -51,23 +57,23 @@ const TOMAS: Toma[] = [
   {
     lugar: 'pueblo',
     hora: { cenit: '#2b7ad4', horizonte: '#cfe9f5', sol: '#fff1d6', intensidad: 3.5, ambiente: 1.5, dir: [-0.5, 0.95, -0.42], noche: 0, niebla: 640 },
-    desde: [[28.2, 1.65, 17], [31.3, 2.5, 34]],
-    hasta: [[29.6, 4.4, 11], [31.4, 1.7, 30]],
-    foco: [31, 0, 32],
+    desde: [[34.2, 1.65, 17], [37.3, 2.5, 34]],
+    hasta: [[35.6, 4.4, 11], [37.4, 1.7, 30]],
+    foco: [37, 0, 32],
   },
   {
     lugar: 'pueblo',
-    hora: { cenit: '#2f84d8', horizonte: '#dcecf0', sol: '#fff0d0', intensidad: 3.3, ambiente: 1.6, dir: [0.35, 0.72, 0.72], noche: 0, niebla: 640 },
-    desde: [[1.5, 4.6, 1.6], [6, 3.5, -16]],
-    hasta: [[9.5, 4.2, -0.6], [6, 3.3, -16]],
-    foco: [TARIMA.x, 0, TARIMA.z + 6],
+    hora: { cenit: '#2f84d8', horizonte: '#dcecf0', sol: '#fff0d0', intensidad: 3.3, ambiente: 1.6, dir: [-0.35, 0.72, -0.72], noche: 0, niebla: 640 },
+    desde: [T3(-4.5, 4.6, 16.6), T3(0, 3.5, -1)],
+    hasta: [T3(3.5, 4.2, 14.4), T3(0, 3.3, -1)],
+    foco: T3(0, 0, 6),
   },
   {
     lugar: 'pueblo',
     hora: { cenit: '#3b86d1', horizonte: '#ffe2b4', sol: '#ffdb9c', intensidad: 3.5, ambiente: 1.4, dir: [-0.75, 0.5, 0.55], noche: 0, niebla: 620 },
-    desde: [[4.5, 2.7, 17.4], [-3.2, 1.7, 5]],
-    hasta: [[-7, 5.4, 18.4], [-3, 1.1, 5]],
-    foco: [-3, 0, 4],
+    desde: [[RONDA.x + 7.5, 2.7, RONDA.z + 11.9], [RONDA.x, 2.5, RONDA.z]],
+    hasta: [[RONDA.x - 4, 5.2, RONDA.z + 12.9], [RONDA.x, 1.9, RONDA.z]],
+    foco: [RONDA.x, 0, RONDA.z],
   },
   {
     lugar: 'mapa',
@@ -85,10 +91,10 @@ const TOMAS: Toma[] = [
   },
   {
     lugar: 'pueblo',
-    hora: { cenit: '#070d2e', horizonte: '#2c3c78', sol: '#a9c0ff', intensidad: 0.9, ambiente: 0.85, dir: [0.5, 0.7, 0.4], noche: 1, niebla: 560 },
-    desde: [[1, 2.6, 21], [-1.5, 9, -12]],
-    hasta: [[2, 7.5, 27], [-2, 12.5, -16]],
-    foco: [0, 0, -4],
+    hora: { cenit: '#070d2e', horizonte: '#2c3c78', sol: '#a9c0ff', intensidad: 0.9, ambiente: 0.85, dir: [-0.5, 0.7, -0.4], noche: 1, niebla: 560 },
+    desde: [[-4, 3.4, -19], [3, 8, 9]],
+    hasta: [[-11, 9, -27], [2.5, 10.5, 10]],
+    foco: [0, 0, 4],
   },
 ];
 
@@ -133,14 +139,14 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
   const polvora = crearPolvora(ligero ? 8 : 14, ligero ? 170 : 280);
   lugares.pueblo.add(polvora.grupo);
   const confeti = crearConfeti(ligero ? 110 : 260);
-  const haces = crearHaces(TARIMA.x, 8.6, TARIMA.z + 1);
+  const haces = crearHaces(TARIMA.x, 8.6, TARIMA.z - 1);
   lugares.pueblo.add(confeti.malla, haces.grupo);
   const luces: [THREE.PointLight, number][] = [];
   for (const [x, y, z, color, fuerza, alcance] of [
-    [TARIMA.x, 6.8, TARIMA.z + 4, '#ffcf8a', 260, 34],
-    [-8, 7, 8, '#ffb45e', 210, 38],
-    [14, 7, 8, '#ffb45e', 170, 36],
-    [-10, 5, -23, '#ff9ec2', 200, 34],
+    [TARIMA.x, 6.8, TARIMA.z - 4, '#ffcf8a', 260, 34],
+    [-10, 7, -14, '#ffb45e', 210, 38],
+    [16, 7, -14, '#ffb45e', 170, 36],
+    [-20, 7, -38, '#8f8bff', 260, 40],
   ].slice(0, ligero ? 2 : 4) as [number, number, number, string, number, number][]) {
     const l = new THREE.PointLight(color, 0, alcance, 1.7);
     l.position.set(x, y, z);
@@ -222,7 +228,7 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
       for (const p of fila) saltos.set(p, Math.max(saltos.get(p) ?? 0, f));
       if (f > 0.5 && fila.length) {
         const p = fila[Math.floor(Math.random() * fila.length)];
-        onda(_v.set(p.x, (base.get(p) ?? 0) + (s === 'sousafon' ? 2.2 : 1.5), p.z + 0.75), colorSeccion[s], s === 'sousafon' ? 1.7 : 0.8);
+        onda(_v.set(p.x, (base.get(p) ?? 0) + (s === 'sousafon' ? 2.2 : 1.5), p.z - 0.75), colorSeccion[s], s === 'sousafon' ? 1.7 : 0.8, Math.PI);
       }
     } else if (s === 'sousafon' && capitulo === 0) onda(_v.set(BOCA[0], BOCA[1], BOCA[2] + 0.18), PALETA[sigOnda % 5], 2.4);
     else if (s === 'sousafon' && capitulo === 1) onda(_v.set(0, 3.8, -1.3), PALETA[sigOnda % 5], 2.6);
@@ -252,7 +258,7 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
     camara.fov = vertical ? 64 : 48;
     // El panel ocupa la izquierda (o la parte baja en el celular): corremos el encuadre.
     if (w >= 900) camara.setViewOffset(w, h, -w * 0.17, 0, w, h);
-    else if (vertical) camara.setViewOffset(w, h, 0, h * 0.14, w, h);
+    else if (vertical) camara.setViewOffset(w, h, 0, h * 0.085, w, h);
     else camara.setViewOffset(w, h, -w * 0.22, h * 0.06, w, h);
     camara.updateProjectionMatrix();
     uIris.aspecto.value = w / h;
@@ -483,6 +489,7 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
   const titulo = $('#titulo span:last-child');
   // El estado del menú y de los paneles solo se toca al cambiar de capítulo.
   const marcar = () => {
+    document.querySelectorAll<HTMLButtonElement>('.abierto .abrir').forEach((b) => b.click());
     document.documentElement.dataset.capitulo = CAPITULOS[capitulo].id;
     nav.forEach((n, k) => (k === capitulo ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current')));
     secciones.forEach((s, k) => s.classList.toggle('activo', k === capitulo));
@@ -582,18 +589,27 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
       tomar(j, Math.max(f - 1, -0.5), b1, b2);
       const k = suave(f, 0.24, 0.76);
       pos.lerpVectors(a1, b1, k);
-      obj.lerpVectors(a2, b2, k);
+      // La mirada gira como una cabeza; mezclar los objetivos la haría pasar por el piso.
+      a2.sub(a1);
+      b2.sub(b1);
+      const [ya, yb] = [Math.atan2(a2.x, a2.z), Math.atan2(b2.x, b2.z)];
+      const yaw = ya + Math.atan2(Math.sin(yb - ya), Math.cos(yb - ya)) * k;
+      const plano = THREE.MathUtils.lerp(Math.hypot(a2.x, a2.z), Math.hypot(b2.x, b2.z), k);
+      obj.set(Math.sin(yaw) * plano, THREE.MathUtils.lerp(a2.y, b2.y, k), Math.cos(yaw) * plano).add(pos);
       // Los viajes largos pasan por encima de los techos.
       pos.y += Math.sin(k * Math.PI) * Math.min(9, a1.distanceTo(b1) * 0.16);
     }
     if (camara.aspect < 0.9) {
       // En vertical tomamos distancia para que quepa la escena.
-      const distancias = [1.12, 1.12, 0.95, 1.3, 1.15, 1.28, 1.2, 1.05];
+      const distancias = [1.12, 1, 0.95, 1.42, 1.1, 1.22, 1.2, 1.05];
       const q = suave(f, 0.24, 0.76);
       const lejos = THREE.MathUtils.lerp(distancias[i], distancias[j], q);
       // El cartel del palmarés es alto: el bombo sube en pantalla.
       const sube = 3.1 * THREE.MathUtils.lerp(+(i === 6), +(j === 6), q);
       if (!(corte && f > 0.22 && f < 0.8)) pos.sub(obj).multiplyScalar(lejos).add(obj);
+      // Donde lo importante está alto, bajamos el encuadre para no gastar pantalla en piso.
+      const alza = [0, 1.7, 0, 0.9, 0.5, 0, 0, 0];
+      if (!corte || f < 0.22 || f > 0.8) obj.y += THREE.MathUtils.lerp(alza[i], alza[j], q);
       pos.y -= sube;
       obj.y -= sube;
     }
@@ -648,7 +664,7 @@ export async function iniciar(lienzoEl: HTMLCanvasElement) {
       if (noche > 0.8 && !reducido) {
         proximoCohete -= dt;
         if (proximoCohete <= 0) {
-          polvora.lanzar(-34 + Math.random() * 62, 25 + Math.random() * 17, -46 - Math.random() * 22);
+          polvora.lanzar(-34 + Math.random() * 62, 25 + Math.random() * 17, 48 + Math.random() * 24);
           banda.polvora();
           proximoCohete = 0.9 + Math.random() * 1.5;
         }

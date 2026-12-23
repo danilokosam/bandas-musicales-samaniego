@@ -17,6 +17,7 @@ Hecho con [Astro](https://astro.build) y [Three.js](https://threejs.org).
 - La banda toca «La Guaneña», tradicional de Nariño, en un arreglo propio que se sintetiza en el navegador. Sus ocho secciones se encienden y apagan.
 - Mapa 3D de los 64 municipios de Nariño, según sus primeros puestos documentados.
 - Un bombo por cada año, de 1983 a 2026, con resultados y fuente.
+- El parque Sol Andino y la parroquia San Nicolás de Bari, modelados con la planta de OpenStreetMap y fotos públicas como referencia.
 - Guía para visitantes: clima, distancia, categorías y premios.
 - Pensado primero para el celular: navegación con el pulgar, carteles plegables y menos detalle donde no se nota.
 - Funciona en celular, con teclado, con movimiento reducido y, sin WebGL, como página de texto.

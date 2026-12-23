@@ -191,37 +191,40 @@ footer details p + p { margin-top: 0.7rem; }
   body { font-size: 1rem; }
   section { display: flex; align-items: flex-end; height: 150vh; height: 150lvh; padding-inline: 0.6rem; }
   section.portada { height: 135lvh; }
-  .panel, .portada .panel { top: auto; bottom: calc(var(--barra) + 0.6rem); translate: none; width: 100%; max-height: none; padding: 1.35rem 1rem 0.9rem; gap: 0.5rem; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
-  .panel h2 { font-size: 1.45rem; }
-  h1 { font-size: clamp(2.3rem, 12.5vw, 5rem); line-height: 0.98; }
+  .panel, .portada .panel { top: auto; bottom: calc(var(--barra) + 0.5rem); translate: none; width: 100%; max-height: none; padding: 1.05rem 0.9rem 0.55rem; gap: 0.35rem 0.8rem; grid-template-columns: minmax(0, 1fr) auto; align-items: center; overflow: hidden; }
+  /* Fijo abajo: al avanzar cambia el cartel, pero nunca cruza la escena. */
+  .lista .panel { position: fixed; left: 0.6rem; right: 0.6rem; width: auto; }
+  .panel > * { grid-column: 1 / -1; }
+  .panel > h2 { grid-column: 1; font-size: clamp(1.1rem, 5.2vw, 1.4rem); }
+  .panel > .abrir { grid-column: 2; }
+  h1 { display: flex; gap: 0.22em; font-size: clamp(1.7rem, 9.4vw, 3.2rem); line-height: 1; }
+  h1 span:last-child { font-stretch: 92%; }
   .portada .acciones { flex-wrap: nowrap; gap: 1rem; }
   .portada .acciones .principal { flex: none; padding-inline: 1rem; }
+  .portada .acciones > a { display: none; }
+  .portada .abrir { margin-left: auto; }
 
-  /* Plegado muestra lo esencial; abierto, todo. */
-  .panel:not(.abierto) .mas, .panel:not(.abierto) #detalle-municipio ul { display: none; }
-  .panel.abierto { max-height: 66svh; overflow-y: auto; overscroll-behavior: contain; }
-  .abrir { display: block; justify-self: start; min-height: 2.75rem; padding: 0 0.2rem 0 0; border: 0; background: none; color: var(--sol); font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }
-  .abierto .abrir { position: sticky; bottom: -0.9rem; justify-self: stretch; text-align: left; background: var(--tinta); }
+  /* Plegado: el título y un control, para que se vea la escena. Abierto: todo. */
+  .panel:not(.abierto) .mas { display: none !important; }
+  .panel.abierto { max-height: 62svh; overflow-y: auto; overscroll-behavior: contain; }
+  .abrir { display: block; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--sol); font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; }
+  .panel.abierto > h2, .panel.abierto > .abrir { position: sticky; z-index: 1; top: -1.05rem; align-self: stretch; padding-top: 0.5rem; background: var(--tinta); align-content: center; }
+  .pista { padding-bottom: 0.5rem; line-height: 1.3; }
   .cifras { gap: 1.4rem; }
   .cifras dd { font-size: 1.9rem; }
   label[for='municipio'] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #municipio, .acciones { margin-bottom: 0.4rem; }
   #detalle-municipio { min-height: 0; }
-  .secciones { grid-template-columns: repeat(4, 1fr); gap: 0.35rem; }
-  .secciones button { min-height: 2.75rem; padding: 0.3rem 0.1rem; place-content: center; text-align: center; font-size: clamp(0.72rem, 3.3vw, 0.95rem); }
+  /* Instrumentos en una sola hilera que se desliza con el dedo. */
+  .panel:not(.abierto) .secciones { display: flex; gap: 0.4rem; margin: 0 -0.9rem 0.35rem; padding: 0.15rem 0.9rem; overflow-x: auto; scrollbar-width: none; }
+  .panel:not(.abierto) .secciones button { flex: none; }
+  .secciones button { min-height: 2.75rem; padding: 0.3rem 0.8rem; place-content: center; text-align: center; }
   .secciones .papel, .secciones .largo { display: none; }
   .corto { display: inline; }
   .texto { min-height: 2.75rem; }
-
-  /* Palmarés plegado: solo quién ganó cada categoría. */
   #ficha { height: auto; overflow: visible; }
   #ficha h3 { display: flex; align-items: baseline; gap: 0.6rem; font-size: 1.7rem; }
   #ficha article { grid-template-columns: minmax(0, 1fr); }
-  .panel:not(.abierto) #ficha article { gap: 0.15rem; }
-  .panel:not(.abierto) #ficha div { display: flex; gap: 0.4rem; font-size: 0.94rem; }
-  .panel:not(.abierto) #ficha h4 { flex: none; }
-  .panel:not(.abierto) #ficha ol { padding: 0; list-style: none; min-width: 0; }
-  .panel:not(.abierto) #ficha li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .panel:not(.abierto) #ficha li + li, .panel:not(.abierto) #ficha article:has(div) > p { display: none; }
 
   header { display: none; }
   .barra { position: fixed; z-index: 5; inset: auto 0 0; display: grid; grid-template-columns: 3.5rem 3.5rem 1fr 3.5rem; height: var(--barra); padding-bottom: env(safe-area-inset-bottom); background: var(--tinta); border-top: 2px solid var(--tinta-2); transition: translate 0.25s; }
@@ -258,14 +261,15 @@ footer details p + p { margin-top: 0.7rem; }
 /* Celular acostado: el cartel a un lado, para no tapar la escena. */
 @media (max-width: 899px) and (orientation: landscape) {
   .panel, .portada .panel { width: min(24rem, 48%); max-height: calc(100svh - 5rem); overflow-y: auto; }
-  h1 { font-size: 2.6rem; }
+  h1 { font-size: 2rem; }
+  .lista .panel { right: auto; width: min(24rem, 48%); }
   .panel.abierto { max-height: calc(100svh - 5rem); }
   nav { left: auto; width: 24rem; }
 }
 
 /* Sin WebGL, el contenido se lee igual, en una sola columna. */
 .sin-3d #escena, .sin-3d nav, .sin-3d header, .sin-3d .barra, .sin-3d .abrir, .sin-3d .pista, .sin-3d [data-sonido] { display: none; }
-.sin-3d .panel:not(.abierto) .mas { display: block; }
+.sin-3d .panel:not(.abierto) .mas { display: block !important; }
 .sin-3d section { height: auto; padding-block: 1.5rem; }
 .sin-3d .panel { position: static; translate: none; max-height: none; width: min(40rem, 100%); }
 

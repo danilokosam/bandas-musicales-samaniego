@@ -37,6 +37,7 @@ export const CATEGORIAS = [
 ];
 
 export const FUENTES: { titulo: string; autor: string; url: string }[] = [
+  { titulo: 'Parques y monumentos de Samaniego', autor: 'Samaniego Ciudad Cultural', url: 'https://samaniego-ciudadcultural.blogspot.com/2017/03/parques-y-monumentos-de-samaniego-fue.html' },
   { titulo: 'Historia del Concurso de Bandas Musicales en Samaniego', autor: 'L. A. Romero, Á. G. Santacruz y C. O. Vallejo, Universidad de Nariño, 2012', url: 'https://sired.udenar.edu.co/5042/1/85501.pdf' },
   { titulo: 'Historia del concurso', autor: 'Blog Concurso de Bandas de Samaniego', url: 'http://bandassamaniego.blogspot.com/p/historia.html' },
   { titulo: 'El sur de Colombia es el norte de la paz', autor: 'Gaceta, 2025', url: 'https://gaceta.co/contenidos/paz-bandas-samaniego-narino/' },

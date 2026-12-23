@@ -69,10 +69,11 @@ const ultimo = EDICIONES.at(-1)!;
       <section id="inicio" class="portada">
         <div class="panel">
           <h1 id="titulo" tabindex="-1"><span>Samaniego</span> <span>suena</span></h1>
-          <p>Cada agosto, las bandas de Nariño llenan de música este valle. Es el Concurso Departamental de Bandas Musicales, y empezó en 1983.</p>
+          <p class="mas">Cada agosto, las bandas de Nariño llenan de música este valle. Es el Concurso Departamental de Bandas Musicales, y empezó en 1983.</p>
           <div class="acciones">
             <button class="principal" type="button" data-sonido="Encender la banda" aria-pressed="false"><span data-texto>Encender la banda</span></button>
             <a href="#origen" data-ir="origen">Entrar por la campana</a>
+            <button class="abrir" type="button" aria-expanded="false">Leer más</button>
           </div>
         </div>
       </section>
@@ -80,72 +81,74 @@ const ultimo = EDICIONES.at(-1)!;
       <section id="origen">
         <div class="panel">
           <h2 tabindex="-1">Una tarima sobre tanques de agua</h2>
-          <p>En agosto de 1983, un grupo de vecinos armó el primer concurso en 52 días. Tocaron seis bandas y ganó la <strong>Banda 20 de Septiembre, de Puerres</strong>.</p>
+          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
+          <p class="mas">En agosto de 1983, un grupo de vecinos armó el primer concurso en 52 días. Tocaron seis bandas y ganó la <strong>Banda 20 de Septiembre, de Puerres</strong>.</p>
           <p class="mas">Ruby y Álvaro Santander Bastidas querían música de banda para las fiestas de San Martín de Porres. Traer bandas salía caro, así que propusieron un concurso.</p>
           <p class="mas">Recogieron la plata puerta a puerta, en cajas de cartón, y levantaron la tarima en la plaza de mercado, sobre tanques llenos de agua y adornada con esteras.</p>
-          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
         </div>
       </section>
 
       <section id="desfile">
         <div class="panel">
           <h2 tabindex="-1">La calle es de las bandas</h2>
+          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
           <p class="mas">La fiesta se abre con el desfile. Las delegaciones cruzan el pueblo tocando, y la gente las espera en los andenes con melcocha, choclo asado y helado de paila.</p>
-          <dl class="cifras">
+          <dl class="cifras mas">
             <div><dt>bandas en 2026</dt><dd>30</dd></div>
             <div><dt>artistas cada año, aproximadamente</dt><dd>3.000</dd></div>
           </dl>
           <p class="pista">Toca a un músico para escuchar su instrumento.</p>
-          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
         </div>
       </section>
 
       <section id="banda">
         <div class="panel">
           <h2 tabindex="-1">Arma tu banda</h2>
-          <p>Suena «La Guaneña». Quita y suma secciones para oír qué hace cada una.</p>
+          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
+          <p class="mas">Suena «La Guaneña». Quita y suma secciones para oír qué hace cada una.</p>
           <div class="secciones" role="group" aria-label="Secciones de la banda">
             {INSTRUMENTOS.map((i) => (
               <button type="button" data-seccion={i.id} aria-pressed="true"><b><span class="largo">{i.nombre}</span><span class="corto">{i.corto}</span></b><span class="papel">{i.papel}</span></button>
             ))}
           </div>
-          <button class="texto" type="button" data-todos>Dejar solo la percusión</button>
+          <button class="texto mas" type="button" data-todos>Dejar solo la percusión</button>
         </div>
       </section>
 
       <section id="danzas">
         <div class="panel">
           <h2 tabindex="-1">Sombreros al aire</h2>
-          <p>Desde el año 2000, el concurso comparte la fiesta con el Encuentro Internacional de Danzas Folclóricas. Los tríos se sumaron después, como abrebocas.</p>
-          <p class="mas">En 2025, la tarde del sábado fue para las danzas tradicionales: las faldas y los sombreros se tomaron el pueblo antes de la noche de papayeras.</p>
           <button class="abrir" type="button" aria-expanded="false">Leer más</button>
+          <p class="mas">Desde el año 2000, el concurso comparte la fiesta con el Encuentro Internacional de Danzas Folclóricas. Los tríos se sumaron después, como abrebocas.</p>
+          <p class="mas">En 2025, la tarde del sábado fue para las danzas tradicionales: las faldas y los sombreros se tomaron el pueblo antes de la noche de papayeras.</p>
         </div>
       </section>
 
       <section id="municipios">
         <div class="panel">
           <h2 tabindex="-1">Todo Nariño llega a Samaniego</h2>
+          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
           <p class="mas">Cada municipio crece según sus primeros puestos documentados desde 1983, sumando todas las categorías. Samaniego está en fucsia.</p>
           <label for="municipio">Municipio</label>
           <select id="municipio">
             <optgroup label="Con podio">{conPodio.map((n) => <option selected={n === 'Samaniego'}>{n}</option>)}</optgroup>
             <optgroup label="Sin podio documentado">{sinPodio.map((n) => <option>{n}</option>)}</optgroup>
           </select>
-          <div id="detalle-municipio" aria-live="polite"></div>
-          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
+          <div id="detalle-municipio" class="mas" aria-live="polite"></div>
         </div>
       </section>
 
       <section id="palmares">
         <div class="panel">
           <h2 tabindex="-1">42 ediciones, dos silencios</h2>
+          <button class="abrir" type="button" aria-expanded="false">Ganadores</button>
           <p class="mas">Un bombo por cada año. Los dos apagados son 1994 y 2023, cuando la violencia no dejó tocar.</p>
           <div class="anio">
             <button type="button" id="anterior" aria-label="Año anterior">‹</button>
             <input type="range" id="anio" min="1983" max="2026" step="1" value="2026" aria-label="Año del concurso" />
             <button type="button" id="siguiente" aria-label="Año siguiente">›</button>
           </div>
-          <div id="ficha" aria-live="polite" tabindex="0" role="region" aria-label="Resultados del año">
+          <div id="ficha" class="mas" aria-live="polite" tabindex="0" role="region" aria-label="Resultados del año">
             {EDICIONES.map((e) => (
               <article data-anio={e.anio} hidden={e !== ultimo}>
                 <h3>{e.anio}<span>{e.romano ? `Edición ${e.romano}` : 'Sin concurso'}{e.fechas && `, ${e.fechas[0].toLowerCase()}${e.fechas.slice(1)}`}</span></h3>
@@ -164,21 +167,20 @@ const ultimo = EDICIONES.at(-1)!;
               </article>
             ))}
           </div>
-          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
         </div>
       </section>
 
       <section id="noche">
         <div class="panel">
           <h2 tabindex="-1">Hasta que amanezca</h2>
+          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
           <p class="mas">Con la pólvora arranca la noche. Las bandas fiesteras se reparten por el pueblo y tocan sin parar; en 2025, la que aguantó hasta el amanecer recibió un reconocimiento especial.</p>
-          <p>La próxima edición será la <strong>XLIII, en agosto de 2027</strong>. Las fechas exactas están por confirmar.</p>
+          <p class="mas">La próxima edición será la <strong>XLIII, en agosto de 2027</strong>. Las fechas exactas están por confirmar.</p>
           <p class="pista">Toca el cielo para lanzar pólvora.</p>
           <div class="acciones">
             <button class="principal" type="button" id="compartir">Compartir</button>
-            <a href="#inicio" data-ir="inicio">Volver a empezar</a>
+            <a class="mas" href="#inicio" data-ir="inicio">Volver a empezar</a>
           </div>
-          <button class="abrir" type="button" aria-expanded="false">Leer más</button>
           <p id="aviso" role="status"></p>
         </div>
       </section>
@@ -191,6 +193,7 @@ const ultimo = EDICIONES.at(-1)!;
           <div><dt>Cuándo</dt><dd><b>Agosto de 2027</b> La edición XLIII aún no tiene fechas oficiales. Agosto es, además, el mes con menos lluvia: 33 mm en promedio, frente a 182 en octubre.</dd></div>
           <div><dt>Clima</dt><dd><b>20 °C en promedio</b> Los días de agosto llegan a 27 °C y las madrugadas bajan a 14. Trae saco para la noche.</dd></div>
           <div><dt>Dónde</dt><dd><b>A 117 km de Pasto</b> Hacia el occidente, en la cordillera, a 1.450 metros de altura. Consulta el estado de la vía antes de salir.</dd></div>
+          <div><dt>El escenario</dt><dd><b>Parque Sol Andino</b> Antes fue plaza de mercado y de toros. Se inauguró en 1990, con un escenario redondo que el arquitecto Julián Bastidas Urresty pensó para el concurso.</dd></div>
           <div><dt>Quiénes</dt><dd><b>29.365 habitantes</b> Según la proyección del DANE para 2026. El pueblo se fundó el 5 de junio de 1837.</dd></div>
         </dl>
       </div>
@@ -228,7 +231,7 @@ const ultimo = EDICIONES.at(-1)!;
       <details>
         <summary>Fuentes y créditos</summary>
         <ul>{FUENTES.map((f) => <li><a href={f.url}>{f.titulo}</a>. {f.autor}.</li>)}</ul>
-        <p>El pueblo, los músicos y los instrumentos son modelos propios, una interpretación libre y no un plano de Samaniego. La música es «La Guaneña», melodía tradicional de Nariño, en un arreglo propio que tu navegador genera en vivo; no es una grabación de ninguna banda.</p>
+        <p>El pueblo, los músicos y los instrumentos son modelos propios. El parque Sol Andino y la parroquia siguen la planta de OpenStreetMap y fotos públicas; las casas y las proporciones son aproximadas. La música es «La Guaneña», melodía tradicional de Nariño, en un arreglo propio que tu navegador genera en vivo; no es una grabación de ninguna banda.</p>
         <p>Límites municipales: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, con datos del DANE (CC BY 4.0), simplificados. Cabeceras: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>. <a href={REPO}>Código en GitHub</a>.</p>
       </details>
     </footer>
@@ -256,9 +259,10 @@ const ultimo = EDICIONES.at(-1)!;
       });
       document.addEventListener('keydown', (e) => e.key === 'Escape' && menu(false));
       for (const b of document.querySelectorAll<HTMLButtonElement>('.abrir')) {
+        const cerrado = b.textContent;
         b.addEventListener('click', () => {
           const abierto = b.closest('.panel')!.classList.toggle('abierto');
-          b.textContent = abierto ? 'Leer menos' : 'Leer más';
+          b.textContent = abierto ? 'Cerrar' : cerrado;
           b.setAttribute('aria-expanded', String(abierto));
         });
       }

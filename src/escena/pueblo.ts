@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Gente, type Persona, type Tipo } from './musicos';
+import { RONDA, enTarima, manzanas, piezasParque, pisosParque } from './parque';
 import { azar, crearMaterial, dibujarSol, fbm, lienzo, mover, pieza, ruido, tubo, unir } from './util';
 
 const caja = (a: number, h: number, f: number) => new THREE.BoxGeometry(a, h, f);
@@ -44,77 +45,7 @@ export function crearValle(semilla: number, claro: number, lado = 760, seg = 190
   return m;
 }
 
-/** Torre y nave de la parroquia: piedra gris abajo, ladrillo arriba y aguja con cruz. */
-function iglesia(): THREE.BufferGeometry {
-  const PIEDRA = '#a59c8d';
-  const PIEDRA2 = '#857c70';
-  const LADRILLO = '#b87a5c';
-  const LADRILLO2 = '#8a5140';
-  const p: THREE.BufferGeometry[] = [];
-  // Hiladas alternas para que piedra y ladrillo no se vean lisos.
-  const hiladas = (ancho: number, y0: number, alto: number, n: number, a: string, b: string) => {
-    for (let i = 0; i < n; i++) {
-      const w = ancho + (i % 2 ? 0 : 0.05);
-      p.push(pieza(caja(w, alto / n, w), i % 2 ? a : b, [0, y0 + (i + 0.5) * (alto / n), 0]));
-    }
-  };
-  hiladas(6, 0, 11, 18, PIEDRA, '#b1a899');
-  p.push(pieza(caja(6.7, 0.35, 6.7), LADRILLO2, [0, 11.1, 0]), pieza(caja(7.1, 0.3, 7.1), PIEDRA2, [0, 11.4, 0]));
-  hiladas(5.8, 11.5, 3.2, 8, LADRILLO, '#a96c50');
-  p.push(pieza(caja(6.5, 0.35, 6.5), LADRILLO2, [0, 14.8, 0]), pieza(caja(6.9, 0.28, 6.9), PIEDRA2, [0, 15.1, 0]));
-  hiladas(5.2, 15.2, 5.4, 12, '#c58a6b', LADRILLO);
-  // Arquillos bajo la cornisa y vano del campanario, en las cuatro caras.
-  for (let k = 0; k < 4; k++) {
-    const cara: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < 6; i++) {
-      cara.push(pieza(new THREE.TorusGeometry(0.4, 0.09, 5, 10, Math.PI), PIEDRA2, [-2.4 + i * 0.96, 9.9, 3.04]));
-      if (i < 5) cara.push(pieza(new THREE.TorusGeometry(0.36, 0.08, 5, 8, Math.PI), LADRILLO2, [-1.8 + i * 0.9, 20, 2.63]));
-    }
-    cara.push(
-      pieza(caja(1.5, 2.2, 0.12), '#2a1d1c', [0, 17.2, 2.6]),
-      pieza(new THREE.CircleGeometry(0.75, 18), '#2a1d1c', [0, 18.3, 2.67]),
-      pieza(new THREE.TorusGeometry(0.85, 0.12, 6, 18, Math.PI), LADRILLO2, [0, 18.3, 2.66]),
-      pieza(caja(0.9, 1.2, 0.1), '#ffcf70', [0, 17, 2.62], [0, 0, 0], { luz: 0.8 }),
-      // Frontón
-      pieza(new THREE.CylinderGeometry(0.01, 3.1, 1.7, 4, 1).rotateY(Math.PI / 4).scale(1, 1, 0.16), LADRILLO, [0, 21.4, 2.3]),
-    );
-    p.push(...cara.map((g) => g.rotateY((k * Math.PI) / 2)));
-  }
-  p.push(
-    pieza(caja(5.7, 0.25, 5.7), PIEDRA2, [0, 20.65, 0]),
-    pieza(new THREE.ConeGeometry(3.6, 2.2, 4).rotateY(Math.PI / 4), '#8d5b45', [0, 21.8, 0]),
-    pieza(new THREE.ConeGeometry(1.35, 4.6, 12), '#8d989a', [0, 24, 0]),
-    pieza(caja(0.12, 1.5, 0.12), '#d9dcd8', [0, 26.9, 0]),
-    pieza(caja(0.8, 0.12, 0.12), '#d9dcd8', [0, 27.1, 0]),
-    // Rosetón
-    pieza(new THREE.CircleGeometry(1.05, 28), '#3a5c74', [0, 6.6, 3.05], [0, 0, 0], { luz: 0.9 }),
-    pieza(new THREE.TorusGeometry(1.15, 0.17, 8, 28), PIEDRA2, [0, 6.6, 3.06]),
-    pieza(caja(2.1, 0.07, 0.08), '#e9e4d6', [0, 6.6, 3.1]),
-    pieza(caja(0.07, 2.1, 0.08), '#e9e4d6', [0, 6.6, 3.1]),
-    // Portada en arco
-    pieza(caja(2.4, 2.5, 0.2), '#4a2c1f', [0, 1.25, 3.02]),
-    pieza(new THREE.CircleGeometry(1.2, 20, 0, Math.PI), '#4a2c1f', [0, 2.5, 3.13]),
-    pieza(new THREE.TorusGeometry(1.35, 0.17, 6, 20, Math.PI), '#d8d0bf', [0, 2.5, 3.1]),
-    pieza(new THREE.TorusGeometry(1.7, 0.14, 6, 20, Math.PI), PIEDRA2, [0, 2.5, 3.08]),
-  );
-  // Nave detrás de la torre.
-  p.push(
-    pieza(caja(11, 9.5, 26), LADRILLO, [1.5, 4.75, -15]),
-    pieza(caja(11.3, 0.4, 26.3), PIEDRA2, [1.5, 9.5, -15]),
-    pieza(new THREE.CylinderGeometry(6.9, 6.9, 26.6, 3, 1).rotateX(Math.PI / 2).rotateZ(Math.PI).scale(1, 0.55, 1), '#8d4a36', [1.5, 11.3, -15]),
-  );
-  for (let i = 0; i < 6; i++) {
-    for (const x of [-4.05, 7.05]) {
-      p.push(
-        pieza(caja(0.12, 3, 1.1), '#ffd27a', [x, 6, -5 - i * 4], [0, 0, 0], { luz: 0.55 }),
-        pieza(caja(0.5, 9, 0.7), PIEDRA, [x, 4.5, -3 - i * 4]),
-      );
-    }
-  }
-  return unir(p);
-}
-
-const FACHADAS = ['#f4ede0', '#e8b23a', '#3f8f8a', '#d9653f', '#7fb4c9', '#efe3c4', '#b7cf7d', '#c94f5d', '#f7f3ea', '#5a7fb8', '#e7a9a0'];
+const FACHADAS = ['#f4ede0', '#e8a83a', '#4f9f86', '#d9743f', '#6fa9d6', '#efe3c4', '#86a83a', '#b9795c', '#f7f3ea', '#3d86c6', '#c9cdd0', '#ad6d52'];
 const MADERAS = ['#5b3222', '#1e5a4e', '#7a2230', '#27426b', '#3b2a22'];
 
 /** Casa de frente hacia +z, con la fachada en z = 0. */
@@ -128,7 +59,7 @@ function casa(r: () => number, ancho: number, pisos: number): THREE.BufferGeomet
     pieza(caja(ancho, h, fondo), color, [0, h / 2, -fondo / 2]),
     pieza(caja(ancho, 0.7, 0.08), madera, [0, 0.35, 0.03]),
   );
-  if (r() < 0.6) {
+  if (pisos < 3 && r() < 0.5) {
     // Teja de barro a dos aguas, con alero sobre el andén.
     const t = 0.42;
     p.push(
@@ -184,7 +115,7 @@ function cuadra(r: () => number, x0: number, z0: number, largo: number, dir: 'x'
   let a = 0;
   while (a < largo) {
     const ancho = 4.6 + r() * 3.4;
-    const pisos = 1 + Math.floor(r() * 2.7);
+    const pisos = 1 + Math.floor(r() * 3.3);
     const g = unir(casa(r, ancho, pisos));
     const c = a + ancho / 2;
     p.push(mover(g, dir === 'x' ? x0 + c : x0, 0, dir === 'z' ? z0 + c : z0, giro));
@@ -227,65 +158,8 @@ export function guirnalda(a: THREE.Vector3, b: THREE.Vector3, caida: number, luc
   return p;
 }
 
-/** Tarima con techo de carpa, torres de luces y pendón. */
-function tarima() {
-  const p: THREE.BufferGeometry[] = [
-    pieza(caja(15, 1.1, 9), '#20242f', [0, 0.55, 0]),
-    pieza(caja(15.2, 0.1, 9.2), '#8a5a35', [0, 1.13, 0]),
-    pieza(caja(15, 6.6, 0.15), '#17264f', [0, 4.4, -4.4]),
-  ];
-  for (let i = 0; i < 3; i++) p.push(pieza(caja(4, 0.36 * (3 - i), 0.45), '#8a5a35', [0, 0.18 * (3 - i), 4.75 + i * 0.45]));
-  for (const x of [-7.6, 7.6]) {
-    for (const z of [-4.2, 4.2]) {
-      p.push(pieza(caja(0.34, 8.2, 0.34), '#b9c0c9', [x, 4.1, z], [0, 0, 0], { brillo: 0.6 }));
-    }
-    p.push(pieza(caja(0.3, 0.3, 8.6), '#b9c0c9', [x, 8.1, 0], [0, 0, 0], { brillo: 0.6 }));
-    for (let i = 0; i < 4; i++) p.push(pieza(caja(1.1, 0.8, 0.8), '#15161c', [x * 1.17, 1.7 + i * 0.84, 3.7], [0.05 * i, 0, 0]));
-  }
-  for (const z of [-4.2, 4.2]) p.push(pieza(caja(15.4, 0.3, 0.3), '#b9c0c9', [0, 8.1, z], [0, 0, 0], { brillo: 0.6 }));
-  p.push(pieza(new THREE.ConeGeometry(11.6, 3, 4).rotateY(Math.PI / 4).scale(1, 1, 0.62), '#f7f5ee', [0, 9.8, 0]));
-  const col = ['#ffc62e', '#f0327c', '#58c7ff', '#ffc62e', '#8be36a', '#f0327c', '#58c7ff'];
-  col.forEach((c, i) => p.push(pieza(cil(0.13, 0.24, 0.42, 10), c, [-6 + i * 2, 7.75, 4.1], [-0.5, 0, 0], { luz: 2.6 })));
-  return p;
-}
-
-/** Escalones para la banda, sobre la tarima. */
-function gradas() {
-  return [0, 1, 2].map((i) => pieza(caja(12.5, 0.45 * (i + 1), 1.75), i % 2 ? '#27314f' : '#1d2540', [0, 1.18 + 0.225 * (i + 1), 0.1 - i * 1.75]));
-}
-
-/** La paloma de bronce del parque, con el Sol de los Pastos en el pecho. */
-function paloma() {
-  const BR = '#9a6a34';
-  const m = { brillo: 0.85 };
-  const p = [
-    pieza(cil(1.5, 1.9, 1.3, 8), '#b9b0a0', [0, 0.65, 0]),
-    pieza(new THREE.SphereGeometry(0.75, 16, 12).scale(0.85, 1.35, 0.9), BR, [0, 2.6, 0], [0.35, 0, 0], m),
-    pieza(new THREE.SphereGeometry(0.38, 14, 10), BR, [0, 3.75, 0.35], [0, 0, 0], m),
-    pieza(new THREE.ConeGeometry(0.1, 0.35, 6), '#d8a24a', [0, 3.72, 0.82], [Math.PI / 2, 0, 0], m),
-    pieza(cil(0.36, 0.36, 0.07, 8), '#ffcf52', [0, 2.95, 0.72], [Math.PI / 2 - 0.3, 0, 0], { brillo: 1 }),
-  ];
-  for (const s of [-1, 1]) {
-    for (let i = 0; i < 9; i++) {
-      const a = 0.25 + i * 0.13;
-      const l = 2.6 - i * 0.13;
-      p.push(pieza(new THREE.SphereGeometry(0.5, 8, 6).scale(0.16, l, 0.07), i % 2 ? BR : '#b07d40', [s * (0.55 + Math.sin(a) * l * 0.42), 2.9 + Math.cos(a) * l * 0.42, -0.2 - i * 0.03], [0, 0, -s * a], m));
-    }
-  }
-  return p;
-}
-
-function puesto(color: string) {
-  return [
-    pieza(new THREE.ConeGeometry(1.7, 0.75, 8), color, [0, 2.6, 0]),
-    pieza(cil(0.04, 0.04, 2.5, 5), '#e9e6dc', [0, 1.25, 0]),
-    pieza(caja(1.7, 0.85, 0.8), '#f3ead2', [0, 0.45, 0]),
-    ...[0, 1, 2, 3].map((i) => pieza(cil(0.15, 0.12, 0.2, 9), ['#c23b3b', '#e9a23b', '#7a3b1e', '#f0d9a8'][i], [-0.6 + i * 0.4, 0.98, 0])),
-  ];
-}
-
 export const UNIFORMES = ['#8e1d33', '#1f3f8f', '#f3f1ea', '#1f7a55', '#d98a1f', '#4a2a6e', '#c22f3d', '#2a2d3a'];
-export const RUTA = { x: 31, desde: 96, hasta: -30 };
+export const RUTA = { x: 37, desde: 96, hasta: -30 };
 
 export interface Pueblo {
   grupo: THREE.Group;
@@ -298,48 +172,39 @@ export interface Pueblo {
   animar(t: number, dt: number, pulso: number, reducido: boolean): void;
 }
 
-/** Puestos de la banda en tarima, por sección. */
-export const TARIMA = { x: 6, z: -15 };
-
 export function crearPueblo(ligero: boolean): Pueblo {
   const r = azar(1983);
   const grupo = new THREE.Group();
   const material = crearMaterial(false);
   const estatico: THREE.BufferGeometry[] = [];
 
-  estatico.push(mover(iglesia(), -13, 0, -31));
-  const palo = unir(paloma());
-  estatico.push(mover(palo, -15, 0, 4, 0.7));
-  const escenario = unir([...tarima(), ...gradas()]);
-  estatico.push(mover(escenario, TARIMA.x, 0, TARIMA.z));
+  estatico.push(...piezasParque(r, ligero));
 
-  // Casas: costado occidental, sur de la plaza y las dos aceras de la calle del desfile.
+  // Casas alrededor del parque y a los dos lados de la calle del desfile.
+  const sube = (g: THREE.BufferGeometry) => mover(g, 0, 1.68, 0);
   estatico.push(
-    ...cuadra(r, -29, -14, 46, 'z', Math.PI / 2),
-    ...cuadra(r, -29, 33, 52, 'x', Math.PI),
-    ...cuadra(r, 38, -52, 164, 'z', -Math.PI / 2),
-    ...cuadra(r, 24, 42, 66, 'z', Math.PI / 2),
-    ...cuadra(r, 3, -46, 21, 'x', 0),
+    ...cuadra(r, -30, 38, 51, 'x', Math.PI),
+    ...cuadra(r, -40, 12, 24, 'z', Math.PI / 2),
+    ...cuadra(r, -40, -46, 26, 'z', Math.PI / 2),
+    ...cuadra(r, -1, -38, 31, 'x', 0).map(sube),
+    ...cuadra(r, 44, -52, 164, 'z', -Math.PI / 2),
+    ...cuadra(r, 30, 38, 70, 'z', Math.PI / 2),
   );
-  if (!ligero) estatico.push(...cuadra(r, -62, 58, 80, 'x', 0), ...cuadra(r, 56, -40, 110, 'z', Math.PI / 2));
+  if (!ligero) estatico.push(...cuadra(r, 62, -40, 110, 'z', Math.PI / 2));
+  grupo.add(manzanas(r, ligero));
 
   // Calle, andenes y plaza.
   estatico.push(
+    pieza(caja(200, 0.04, 200), '#98948b', [0, -0.03, 0]),
     pieza(caja(9, 0.08, 190), '#5b5c63', [RUTA.x, 0, 20]),
-    pieza(caja(2, 0.24, 190), '#b7b0a3', [25.5, 0.02, 20]),
-    pieza(caja(2.6, 0.24, 190), '#b7b0a3', [36.8, 0.02, 20]),
-    pieza(caja(58, 0.1, 8), '#66676d', [-4, -0.01, 29]),
+    pieza(caja(2.4, 0.24, 190), '#b7b0a3', [RUTA.x - 5.4, 0.02, 20]),
+    pieza(caja(2.6, 0.24, 190), '#b7b0a3', [RUTA.x + 5.8, 0.02, 20]),
+    pieza(caja(62, 0.08, 6.5), '#66676d', [0, 0, 33.6]),
+    pieza(caja(5.6, 0.08, 78), '#66676d', [-36.6, 0, 0]),
   );
   for (let i = 0; i < 28; i++) estatico.push(pieza(caja(0.16, 0.02, 2.4), '#e9c94d', [RUTA.x, 0.05, -60 + i * 6]));
 
-  // Gradería amarilla alrededor de la plaza (como en el parque real) y árboles.
-  for (let i = 0; i < 3; i++) {
-    estatico.push(pieza(caja(1, 0.45 * (3 - i), 26), i % 2 ? '#f4f0e4' : '#eab72c', [-23.5 + i, 0.22 * (3 - i), 8]));
-  }
-  const sitios: [number, number, number][] = [
-    [-20, -18, 8], [-24, -14, 6.5], [21, 18, 7], [20.5, 4, 6], [-19, 22, 7.5], [-6, 23, 5.5], [9, 23.5, 6.5], [21, -9, 6.2], [-25, -29, 8.5], [-3, -40, 7],
-  ];
-  for (const [x, z, h] of sitios) estatico.push(...arbol(r, h).map((g) => mover(g, x, 0, z)));
+  // Monte bajo alrededor del pueblo.
   for (let i = 0; i < (ligero ? 26 : 70); i++) {
     const a = r() * Math.PI * 2;
     const d = 108 + r() * 34;
@@ -349,19 +214,10 @@ export function crearPueblo(ligero: boolean): Pueblo {
     estatico.push(...arbol(r, 5 + r() * 5).map((g) => mover(g, x, 0, z)));
   }
 
-  const toldos = ['#d8303f', '#2456c9', '#ef7f9b', '#1f8a5b', '#f0b429'];
-  for (let i = 0; i < 5; i++) estatico.push(...puesto(toldos[i]).map((g) => mover(g, -17 + i * 6.2, 0, 26.2)));
-
-  // Guirnaldas: banderines en la calle y bombillos sobre la plaza.
+  // Banderines en la calle.
   const P = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
   for (let z = -22; z < 94; z += ligero ? 14 : 9) {
-    estatico.push(...guirnalda(P(24.6, 5.8 + r(), z), P(37.6, 5.8 + r(), z + 2), 0.9));
-  }
-  for (const [a, b] of [[-20, -8], [-20, 6], [-20, 18]]) {
-    estatico.push(...guirnalda(P(a, 7.5, b), P(22, 7.5, b - 3), 1.7, true));
-  }
-  for (const x of [-20, 22]) for (const z of x < 0 ? [-8, 6, 18] : [-11, 3, 15]) {
-    estatico.push(pieza(cil(0.08, 0.1, 7.6, 6), '#2b2c33', [x, 3.8, z]), pieza(new THREE.SphereGeometry(0.28, 10, 8), '#ffe1a0', [x, 7.7, z], [0, 0, 0], { luz: 2.4 }));
+    estatico.push(...guirnalda(P(30.6, 5.8 + r(), z), P(43.6, 5.8 + r(), z + 2), 0.9));
   }
 
   const malla = new THREE.Mesh(unir(estatico), material);
@@ -369,40 +225,11 @@ export function crearPueblo(ligero: boolean): Pueblo {
   malla.receiveShadow = true;
   grupo.add(malla);
 
-  // Piso de la plaza con el Sol de los Pastos.
-  const piso = new THREE.Mesh(
-    new THREE.PlaneGeometry(52, 50).rotateX(-Math.PI / 2),
-    new THREE.MeshStandardMaterial({
-      roughness: 0.95,
-      map: lienzo(ligero ? 1024 : 2048, ligero ? 1024 : 2048, (c, real) => {
-        const w = 1024;
-        c.scale(real / w, real / w);
-        c.fillStyle = '#cbb999';
-        c.fillRect(0, 0, w, w);
-        for (let i = 0; i < 64; i++) for (let j = 0; j < 64; j++) {
-          c.fillStyle = `rgba(${(i + j) % 2 ? '120,84,54' : '255,250,235'},${0.05 + r() * 0.12})`;
-          c.fillRect(i * 16, j * 16, 15, 15);
-        }
-        const anillos: [number, string][] = [[330, '#a34a30'], [305, '#e6d6b5'], [285, '#c98a2b'], [205, '#a34a30'], [150, '#f0dfb8']];
-        for (const [rad, col] of anillos) {
-          c.fillStyle = col;
-          dibujarSol(c, w * 0.52, w * 0.58, rad);
-          c.fill();
-        }
-        c.fillStyle = '#a34a30';
-        c.fillRect(w * 0.52 - 42, w * 0.58 - 42, 84, 84);
-        c.fillStyle = '#e8b23a';
-        c.fillRect(w * 0.52 - 22, w * 0.58 - 22, 44, 44);
-      }),
-    }),
-  );
-  piso.position.set(-3, 0.03, 0);
-  piso.receiveShadow = true;
-  grupo.add(piso);
+  grupo.add(pisosParque(ligero));
 
   // Pendón de la tarima.
   const pendon = new THREE.Mesh(
-    new THREE.PlaneGeometry(13.6, 4.6),
+    new THREE.PlaneGeometry(13.4, 4.6),
     new THREE.MeshBasicMaterial({
       map: lienzo(1360, 460, (c, w, h) => {
         c.fillStyle = '#17264f';
@@ -423,10 +250,12 @@ export function crearPueblo(ligero: boolean): Pueblo {
       }),
     }),
   );
-  pendon.position.set(TARIMA.x, 5.35, TARIMA.z - 4.3);
+  const [px, pz] = enTarima(0, -4.15);
+  pendon.position.set(px, 5.5, pz);
+  pendon.rotation.y = Math.PI;
   grupo.add(pendon);
 
-  const valle = crearValle(4.7, 104, 760, ligero ? 84 : 190);
+  const valle = crearValle(4.7, 100, 760, ligero ? 84 : 190, 96);
   grupo.add(valle);
 
   // --- Gente -----------------------------------------------------------------
@@ -439,20 +268,25 @@ export function crearPueblo(ligero: boolean): Pueblo {
     return k < 0.4 ? 'publica' : k < 0.74 ? 'publico' : k < 0.93 ? 'ruana' : 'bandera';
   };
   const lanas = ['#8a3b2c', '#5a4a3f', '#7d7f86', '#2f5a4a', '#a8763f'];
-  const suma = (x: number, z: number, giro: number) => {
+  const suma = (x: number, z: number, giro: number, y = 0.05) => {
     const tipo = cualquiera();
-    publico.push({ tipo, x, z, giro: giro + (r() - 0.5) * 0.7, color: tipo === 'ruana' ? lanas[Math.floor(r() * 5)] : colores[Math.floor(r() * 8)], escala: 0.78 + r() * 0.26, fase: r() * 6, y: 0.05 });
+    publico.push({ tipo, x, z, giro: giro + (r() - 0.5) * 0.7, color: tipo === 'ruana' ? lanas[Math.floor(r() * 5)] : colores[Math.floor(r() * 8)], escala: 0.78 + r() * 0.26, fase: r() * 6, y });
   };
   const paso = ligero ? 2.6 : 1.35;
   for (let z = -24; z < 92; z += paso) {
-    if (r() < 0.8) suma(25.4 + r() * 0.9, z, Math.PI / 2);
-    if (r() < 0.8) suma(36.2 + r() * 0.8, z + 0.5, -Math.PI / 2);
+    if (r() < 0.8) suma(31.4 + r() * 0.9, z, Math.PI / 2);
+    if (r() < 0.8) suma(42.2 + r() * 0.8, z + 0.5, -Math.PI / 2);
   }
   publico = enPlaza;
   for (let i = 0; i < (ligero ? 40 : 120); i++) {
-    suma(TARIMA.x + (r() - 0.5) * 24, TARIMA.z + 9.5 + Math.pow(r(), 1.4) * 7, Math.PI);
+    const [x, z] = enTarima((r() - 0.5) * 21, 11.4 + Math.pow(r(), 1.4) * 7);
+    suma(x, z, 0);
   }
-  for (let i = 0; i < 9; i++) suma(-19 + i * 3.4, 24.6 + r(), 0);
+  // Los que miran desde las gradas.
+  for (let i = 0; i < (ligero ? 14 : 34); i++) {
+    const g = i % 4;
+    suma(5 + r() * 24, -29.4 - g * 1.1, 0, 0.42 * (g + 1));
+  }
   const calle = new Gente(enCalle, !ligero, 'bajo');
   const plaza = new Gente(enPlaza, !ligero, 'bajo');
   grupo.add(calle.grupo, plaza.grupo);
@@ -490,17 +324,18 @@ export function crearPueblo(ligero: boolean): Pueblo {
   grupo.add(desfile.grupo);
 
   // Banda en tarima.
-  const enTarima: Persona[] = [];
+  const musicos: Persona[] = [];
   const fila = (tipos: Tipo[], z: number, y: number, ancho: number) =>
     tipos.forEach((tipo, i) => {
       const x = (i - (tipos.length - 1) / 2) * (ancho / Math.max(1, tipos.length - 1));
-      enTarima.push({ tipo, x: TARIMA.x + x, y, z: TARIMA.z + z, giro: -x * 0.035, color: '#8e1d33', fase: (i % 2) * 0.4 });
+      const [px, pz] = enTarima(x, z);
+      musicos.push({ tipo, x: px, y, z: pz, giro: Math.PI - x * 0.035, color: '#8e1d33', fase: (i % 2) * 0.4 });
     });
   fila(['flauta', 'flauta', 'clarinete', 'clarinete', 'clarinete', 'clarinete'], 2.4, 1.18, 10);
   fila(['saxofon', 'saxofon', 'saxofon', 'trombon', 'trombon', 'trombon'], 0.15, 1.63, 10.6);
   fila(['trompeta', 'trompeta', 'trompeta', 'trompeta', 'platillos', 'redoblante'], -1.6, 2.08, 10.8);
   fila(['sousafon', 'sousafon', 'sousafon', 'bombo'], -3.35, 2.53, 9.4);
-  const banda = new Gente(enTarima, !ligero, ligero ? 'medio' : 'alto');
+  const banda = new Gente(musicos, !ligero, ligero ? 'medio' : 'alto');
   grupo.add(banda.grupo);
 
   // Danza en el centro de la plaza: dos ruedas que giran en sentidos opuestos.
@@ -539,8 +374,8 @@ export function crearPueblo(ligero: boolean): Pueblo {
         const dentro = i >= n;
         const a = dentro ? -g * 1.6 + ((i - n) / 6) * Math.PI * 2 : g + (i / n) * Math.PI * 2;
         const radio = dentro ? 2.6 : 6.4 + Math.sin(pulso * 0.8 + (i % 2) * Math.PI) * 0.55;
-        p.x = -3 + Math.cos(a) * radio;
-        p.z = 5.5 + Math.sin(a) * radio;
+        p.x = RONDA.x + Math.cos(a) * radio;
+        p.z = RONDA.z + Math.sin(a) * radio;
         p.giro = p.tipo === 'bailarina' ? pulso * 0.8 + i : -a - Math.PI / 2;
       });
       danza.actualizar();
